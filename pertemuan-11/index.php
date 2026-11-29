@@ -1,8 +1,28 @@
 <?php
-session_start();
+require_once("fungsi.php");
+require_once("koneksi.php"); # P11
 
-require_once "fungsi.php";
+// P11: Mengambil data kontak dari basis data menggunakan operasi READ.
+$sql = "SELECT * FROM tbl_kontak_nim";
+$hasil = mysqli_query($koneksi, $sql);
 
+// P11: Memeriksa keberhasilan kueri SELECT.
+if (!$hasil) {
+die("Kueri SELECT gagal dijalankan.");
+}
+
+// P11: Mengambil hasil kueri sebagai larik asosiatif.
+$dataKontak = [];
+while ($baris = mysqli_fetch_assoc($hasil)) {
+$dataKontak[] = $baris;
+}
+
+// P11: Pengujian sementara hasil pengambilan data.
+/* echo "<pre>";
+var_dump($dataKontak);
+echo "</pre>"; */
+
+// P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	$nama = trim((string) ($_POST["nama"] ?? ""));
 	$email = trim((string) ($_POST["email"] ?? ""));
@@ -13,10 +33,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	$prodi = trim((string) ($_POST["prodi"] ?? ""));
 	$pesan = trim((string) ($_POST["pesan"] ?? ""));
 
+	// Checkbox dapat mengirimkan lebih dari satu nilai.
 	if (!is_array($minat)) {
 		$minat = [];
 	}
 
+	// Menyimpan semua data formulir ke dalam satu larik asosiatif di session.
 	$_SESSION["form_data"] = [
 		"nama"         => $nama,
 		"email"        => $email,
@@ -31,7 +53,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	header("Location: index.php#contact");
 	exit;
 }
-
+// P6: PHP dasar dan pemrograman sisi peladen
+// Bagian 1: Variabel dan konstanta
 $nim = "2611500069";
 $namaMahasiswa = "Surya Citra Febriyani";
 $programStudi = "TI";
@@ -44,11 +67,13 @@ $catatanTambahan = null;
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
 const PROFIL_GITHUB = "satpamal";
 
+// Bagian 2: Operator
 $batasSemester = 8;
 $sisaSemester = $batasSemester - $semester;
 $semesterValid = $semester >= 1 && $semester <= $batasSemester;
 $statusSemester = ($semesterValid && $statusAktif) ? "Sesuai rentang" : "Perlu diperiksa";
 
+// Bagian 3: Percabangan if-elseif-else
 if ($semester < 3) {
 	$keteranganSemester = "Semester awal";
 } elseif ($semester <= 6) {
@@ -72,6 +97,7 @@ switch ($programStudi) {
 		$fokusProgramStudi = "Belum ditentukan";
 }
 
+// P9: Larik terindeks untuk menyimpan teknologi web yang dipelajari.
 $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 ?>
 <!doctype html>
@@ -155,9 +181,14 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 					}
 					?>
 				</ol>
-
+				
+ <!-- P9: contoh penggunaan array terindeks -->
 				<h3>Teknologi Web yang Dipelajari</h3>
-				<p>Teknologi pertama yang dipelajari: <?= bersihkan($teknologiWeb[0]); ?></p>
+
+				<p>Teknologi pertama yang dipelajari:
+					 <?= bersihkan($teknologiWeb[0]); ?>
+					</p>
+					
 				<p>Daftar teknologi yang dipelajari:</p>
 				<ul>
 					<?php foreach ($teknologiWeb as $teknologi): ?>

@@ -1,45 +1,19 @@
--- phpMyAdmin SQL Dump
--- version 5.2.3
--- https://www.phpmyadmin.net/
---
--- Host: localhost:3306
--- Waktu pembuatan: 22 Nov 2026 pada 16.14
--- Versi server: 8.0.30
--- Versi PHP: 8.1.10
+CREATE DATABASE IF NOT EXISTS `db_pwd_2611500069`
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
 
-SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
-SET time_zone = "+00:00";
+USE `db_pwd_2611500069`;
 
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
--- Basis data: `db_pwd_2611500069'`
---
-
--- --------------------------------------------------------
-
---
--- Struktur dari tabel `tbl_kontak_2611500069`
---
-
-CREATE TABLE `tbl_kontak_2611500069` (
-  `id` int NOT NULL,
+CREATE TABLE IF NOT EXISTS `tbl_kontak_2611500069` (
+  `id_kontak` int unsigned NOT NULL AUTO_INCREMENT,
   `nama` varchar(50) NOT NULL,
-  `email` varchar(255) NOT NULL,
-  `semester` tinyint NOT NULL,
+  `email` varchar(254) NOT NULL,
+  `semester` tinyint unsigned NOT NULL,
   `tanggal` date NOT NULL,
-  `jenis_pesan` varchar(20) NOT NULL,
-  `minat` varchar(50) NOT NULL,
-  `prodi` varchar(2) NOT NULL,
-  `pesan` varchar(300) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='PRIMARY';
-COMMIT;
-
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+  `jenis_pesan` enum('pertanyaan', 'saran') NOT NULL,
+  `minat` json NOT NULL,
+  `prodi` enum('SI', 'TI') NOT NULL,
+  `pesan` varchar(300) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_kontak`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

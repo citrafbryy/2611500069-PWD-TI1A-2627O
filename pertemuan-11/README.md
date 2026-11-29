@@ -1,14 +1,12 @@
-# Pertemuan 11 - Materi Lanjutan Pemrograman Web
+# Pertemuan 11 - Koneksi Basis Data
 
-## Status
-Folder ini masih menunggu pengisian hasil dari kegiatan praktikum pertemuan 11.
+## Pengaturan lokal
 
-## Fokus Pembelajaran
-Pertemuan ini melanjutkan pembahasan materi web dengan menekankan pada penerapan teknik yang lebih lanjut serta integrasi komponen yang sudah dipahami sebelumnya.
-
-## Catatan
-- Folder ini dirancang untuk menampung artefak dan dokumentasi hasil latihan.
-- Status saat ini masih belum ada file kerja yang ditambahkan.
-
-## Tujuan
-Mendokumentasikan progres pembelajaran agar tiap materi dapat dilihat secara berurutan dalam repositori.
+1. Jalankan MySQL melalui Laragon.
+2. Impor [`tbl_kontak_2611500069 (2).sql`](./tbl_kontak_2611500069%20(2).sql)
+   melalui phpMyAdmin. Skrip membuat basis data `db_pwd_2611500069` dan tabel
+   kontak jika belum tersedia.
+3. Pastikan pengaturan host, pengguna, kata sandi, dan nama basis data di
+   [`Koneksi.php`](./Koneksi.php) sesuai dengan konfigurasi lokal.
+4. Buka `uji_koneksi.php` melalui server web lokal. Pesan berhasil berarti PHP
+   dapat terhubung ke basis data.

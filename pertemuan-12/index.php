@@ -30,14 +30,38 @@ $formValues["minat"] = is_array($formValues["minat"]) ? $formValues["minat"] : [
 if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
 	$errors = [];
 
-	$ambilTeks = static function (string $field): string {
-		$value = $_POST[$field] ?? "";
-		return is_string($value) ? trim($value) : "";
-	};
+	// Mengambil data teks dari formulir.
+	$nama = is_string($_POST["nama"] ?? null)
+		? trim($_POST["nama"])
+		: "";
+	$email = is_string($_POST["email"] ?? null)
+		? trim($_POST["email"])
+		: "";
+	$semesterForm = is_string($_POST["semester"] ?? null)
+		? trim($_POST["semester"])
+		: "";
+	$tanggal = is_string($_POST["tanggal"] ?? null)
+		? trim($_POST["tanggal"])
+		: "";
+	$jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
+		? trim($_POST["jenis_pesan"])
+		: "";
+	$prodi = is_string($_POST["prodi"] ?? null)
+		? trim($_POST["prodi"])
+		: "";
+	$pesan = is_string($_POST["pesan"] ?? null)
+		? trim($_POST["pesan"])
+		: "";
 
-	foreach (["nama", "email", "semester", "tanggal", "jenis_pesan", "prodi", "pesan"] as $field) {
-		$formValues[$field] = $ambilTeks($field);
-	}
+	$formValues = array_merge($formValues, [
+		"nama" => $nama,
+		"email" => $email,
+		"semester" => $semesterForm,
+		"tanggal" => $tanggal,
+		"jenis_pesan" => $jenisPesan,
+		"prodi" => $prodi,
+		"pesan" => $pesan,
+	]);
 
 	$minatDikirim = $_POST["minat"] ?? [];
 	if (

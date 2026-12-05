@@ -1,14 +1,14 @@
 # Pertemuan 12 - Materi Lanjutan Pemrograman Web
 
-## Status
-Folder ini belum memiliki file hasil pengerjaan pertemuan 12.
-
 ## Fokus Pembelajaran
-Pada pertemuan ini, mahasiswa melanjutkan pembelajaran web dengan mengimplementasikan konsep yang lebih kompleks sesuai modul perkuliahan.
+Halaman profil melanjutkan materi PHP dengan memvalidasi data formulir di sisi
+server sebelum menyimpan kiriman ke session.
 
 ## Catatan
-- Tempat ini dapat dipakai untuk file HTML, PHP, CSS, JavaScript, atau dokumentasi tugas.
-- Belum ada artefak yang ditambahkan saat ini.
+- Jalankan Apache dan MySQL melalui Laragon, lalu impor `db_pwd_nim.sql`.
+- Sesuaikan pengaturan koneksi di `Koneksi.php` bila konfigurasi lokal berbeda.
+- Validasi PHP tetap berjalan meskipun validasi JavaScript dilewati.
 
 ## Tujuan
-Menjaga struktur repositori tetap rapi dan memudahkan pengelolaan materi pertemuan yang sedang dipelajari.
+Memastikan formulir menerima data dengan format yang sesuai sebelum hasilnya
+ditampilkan kembali.

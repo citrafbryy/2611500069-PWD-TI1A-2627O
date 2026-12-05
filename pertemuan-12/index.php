@@ -3,37 +3,104 @@
 session_start();
 
 require_once("fungsi.php");
-require_once("koneksi.php"); # P11
+require_once __DIR__ . "/Koneksi.php"; # P11
 
-// P9: Memproses data formulir dan menyimpannya ke dalam session.
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-	$nama = trim((string) ($_POST["nama"] ?? ""));
-	$email = trim((string) ($_POST["email"] ?? ""));
-	$semesterForm = trim((string) ($_POST["semester"] ?? ""));
-	$tanggal = trim((string) ($_POST["tanggal"] ?? ""));
-	$jenisPesan = trim((string) ($_POST["jenis_pesan"] ?? ""));
-	$minat = $_POST["minat"] ?? [];
-	$prodi = trim((string) ($_POST["prodi"] ?? ""));
-	$pesan = trim((string) ($_POST["pesan"] ?? ""));
+$formDefaults = [
+	"nama" => "",
+	"email" => "",
+	"semester" => "",
+	"tanggal" => "",
+	"jenis_pesan" => "",
+	"minat" => [],
+	"prodi" => "",
+	"pesan" => "",
+];
 
-	// Checkbox dapat mengirimkan lebih dari satu nilai.
-	if (!is_array($minat)) {
-		$minat = [];
+$errors = $_SESSION["form_errors"] ?? [];
+$formValues = $_SESSION["form_values"] ?? $formDefaults;
+unset($_SESSION["form_errors"], $_SESSION["form_values"]);
+
+// P12: Mengambil dan memvalidasi data formulir.
+$errors = is_array($errors) ? $errors : [];
+$formValues = is_array($formValues)
+	? array_merge($formDefaults, $formValues)
+	: $formDefaults;
+$formValues["minat"] = is_array($formValues["minat"]) ? $formValues["minat"] : [];
+
+if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
+	$errors = [];
+
+	$ambilTeks = static function (string $field): string {
+		$value = $_POST[$field] ?? "";
+		return is_string($value) ? trim($value) : "";
+	};
+
+	foreach (["nama", "email", "semester", "tanggal", "jenis_pesan", "prodi", "pesan"] as $field) {
+		$formValues[$field] = $ambilTeks($field);
 	}
 
-	// Menyimpan semua data formulir ke dalam satu larik asosiatif di session.
-	$_SESSION["form_data"] = [
-		"nama"         => $nama,
-		"email"        => $email,
-		"semester"     => $semesterForm,
-		"tanggal"      => $tanggal,
-		"jenis_pesan"  => $jenisPesan,
-		"minat"        => $minat,
-		"prodi"        => $prodi,
-		"pesan"        => $pesan,
-	];
+	$minatDikirim = $_POST["minat"] ?? [];
+	if (
+		is_array($minatDikirim)
+		&& count(array_filter($minatDikirim, "is_string")) === count($minatDikirim)
+	) {
+		$formValues["minat"] = array_values(array_filter($minatDikirim, "is_string"));
+	} else {
+		$formValues["minat"] = [];
+		$errors[] = "Format pilihan topik tidak valid.";
+	}
 
-	// PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML.
+	if (strlen($formValues["nama"]) < 3 || strlen($formValues["nama"]) > 50) {
+		$errors[] = "Nama lengkap harus diisi 3 sampai 50 karakter.";
+	}
+
+	if (
+		filter_var($formValues["email"], FILTER_VALIDATE_EMAIL) === false
+		|| strlen($formValues["email"]) > 255
+	) {
+		$errors[] = "Masukkan alamat email yang valid (maksimal 255 karakter).";
+	}
+
+	$semesterTerkirim = filter_var($formValues["semester"], FILTER_VALIDATE_INT);
+	if ($semesterTerkirim === false || $semesterTerkirim < 1 || $semesterTerkirim > 14) {
+		$errors[] = "Semester harus berupa bilangan bulat antara 1 dan 14.";
+	}
+
+	$tanggalTerkirim = DateTime::createFromFormat("!Y-m-d", $formValues["tanggal"]);
+	if (
+		$tanggalTerkirim === false
+		|| $tanggalTerkirim->format("Y-m-d") !== $formValues["tanggal"]
+	) {
+		$errors[] = "Pilih tanggal kunjungan yang valid.";
+	}
+
+	if (!in_array($formValues["jenis_pesan"], ["pertanyaan", "saran"], true)) {
+		$errors[] = "Pilih jenis pesan.";
+	}
+
+	if ($formValues["minat"] === []) {
+		$errors[] = "Pilih minimal satu topik yang diminati.";
+	} elseif (array_diff($formValues["minat"], ["HTML", "CSS"]) !== []) {
+		$errors[] = "Pilihan topik tidak valid.";
+	}
+
+	if (!in_array($formValues["prodi"], ["SI", "TI"], true)) {
+		$errors[] = "Pilih program studi.";
+	}
+
+	if ($formValues["pesan"] === "" || strlen($formValues["pesan"]) > 300) {
+		$errors[] = "Pesan wajib diisi dan maksimal 300 karakter.";
+	}
+
+	if ($errors !== []) {
+		unset($_SESSION["form_data"]);
+		$_SESSION["form_errors"] = $errors;
+		$_SESSION["form_values"] = $formValues;
+	} else {
+		unset($_SESSION["form_errors"], $_SESSION["form_values"]);
+		$_SESSION["form_data"] = $formValues;
+	}
+
 	header("Location: index.php#contact");
 	exit;
 }
@@ -207,39 +274,50 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 			</p>
 
 			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
+				<?php if ($errors !== []): ?>
+					<div class="form-feedback-error" role="alert">
+						<p>Formulir belum dapat dikirim:</p>
+						<ul>
+							<?php foreach ($errors as $error): ?>
+								<li><?= bersihkan($error); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
+				<?php endif; ?>
+
 				<div class="form-group">
 					<label for="nama">Nama Lengkap</label><br />
-					<input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required />
+					<input class="input-form" type="text" id="nama" name="nama" value="<?= bersihkan($formValues["nama"]); ?>" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required />
 				</div>
 
 				<div class="form-group">
 					<label for="email">Email</label><br />
-					<input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" required />
+					<input class="input-form" type="email" id="email" name="email" value="<?= bersihkan($formValues["email"]); ?>" placeholder="nama@email.com" required />
 				</div>
 
 				<div class="form-group">
 					<label for="semester">Semester</label><br />
-					<input class="input-form" type="number" id="semester" name="semester" min="1" max="14" required />
+					<input class="input-form" type="number" id="semester" name="semester" value="<?= bersihkan($formValues["semester"]); ?>" min="1" max="14" required />
 				</div>
 
 				<div class="form-group">
 					<label for="tanggal">Tanggal Kunjungan</label><br />
-					<input class="input-form" type="date" id="tanggal" name="tanggal" required />
+					<input class="input-form" type="date" id="tanggal" name="tanggal" value="<?= bersihkan($formValues["tanggal"]); ?>" required />
 				</div>
 
 				<div class="form-group">
 					<p>Jenis Pesan</p>
-					<input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required />
+					<input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" <?= $formValues["jenis_pesan"] === "pertanyaan" ? "checked" : ""; ?> required />
 					<label for="pertanyaan">Pertanyaan</label>
-					<input type="radio" id="saran" name="jenis_pesan" value="saran" />
+					<input type="radio" id="saran" name="jenis_pesan" value="saran" <?= $formValues["jenis_pesan"] === "saran" ? "checked" : ""; ?> />
 					<label for="saran">Saran</label>
 				</div>
 
 				<div class="form-group">
 					<p>Topik yang Diminati</p>
-					<input type="checkbox" id="minat-html" name="minat[]" value="HTML" />
+					<input type="checkbox" id="minat-html" name="minat[]" value="HTML" <?= in_array("HTML", $formValues["minat"], true) ? "checked" : ""; ?> />
 					<label for="minat-html">HTML</label>
-					<input type="checkbox" id="minat-css" name="minat[]" value="CSS" />
+					<input type="checkbox" id="minat-css" name="minat[]" value="CSS" <?= in_array("CSS", $formValues["minat"], true) ? "checked" : ""; ?> />
 					<label for="minat-css">CSS</label>
 				</div>
 
@@ -247,14 +325,14 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 					<label for="prodi">Program Studi</label><br />
 					<select class="input-form" id="prodi" name="prodi" required>
 						<option value="">-- Pilih Program Studi --</option>
-						<option value="SI">Sistem Informasi</option>
-						<option value="TI">Teknik Informatika</option>
+						<option value="SI" <?= $formValues["prodi"] === "SI" ? "selected" : ""; ?>>Sistem Informasi</option>
+						<option value="TI" <?= $formValues["prodi"] === "TI" ? "selected" : ""; ?>>Teknik Informatika</option>
 					</select>
 				</div>
 
 				<div class="form-group">
 					<label for="pesan">Pesan</label><br />
-					<textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required></textarea>
+					<textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($formValues["pesan"]); ?></textarea>
 				</div>
 
 				<button type="submit">Kirim</button>

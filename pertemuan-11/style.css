@@ -217,6 +217,32 @@ footer p {
   color: #2e7d32;
 }
 
+.database-result {
+  margin-top: 24px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid #94a3b8;
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  background-color: #e2e8f0;
+}
+
 /* Layout untuk viewport yang lebih lebar */
 @media (min-width: 768px) {
   nav {

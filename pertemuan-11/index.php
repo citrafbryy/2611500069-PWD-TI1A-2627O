@@ -1,28 +1,28 @@
 <?php
-require_once("fungsi.php");
-require_once("koneksi.php"); # P11
+session_start();
 
-// P11: Mengambil data kontak dari basis data menggunakan operasi READ.
-$sql = "SELECT * FROM tbl_kontak_nim";
-$hasil = mysqli_query($koneksi, $sql);
+require_once "fungsi.php";
+require_once __DIR__ . "/Koneksi.php";
 
-// P11: Memeriksa keberhasilan kueri SELECT.
-if (!$hasil) {
-die("Kueri SELECT gagal dijalankan.");
+// P11: Membaca data kontak dari basis data.
+$hasilKontak = mysqli_query(
+	$koneksi,
+	"SELECT id, nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan
+	 FROM tbl_kontak_nim
+	 ORDER BY id ASC"
+);
+
+if ($hasilKontak === false) {
+	http_response_code(500);
+	die("Gagal mengambil data kontak: " . mysqli_error($koneksi));
 }
 
-// P11: Mengambil hasil kueri sebagai larik asosiatif.
 $dataKontak = [];
-while ($baris = mysqli_fetch_assoc($hasil)) {
-$dataKontak[] = $baris;
+while ($baris = mysqli_fetch_assoc($hasilKontak)) {
+	$dataKontak[] = $baris;
 }
+mysqli_free_result($hasilKontak);
 
-// P11: Pengujian sementara hasil pengambilan data.
-/* echo "<pre>";
-var_dump($dataKontak);
-echo "</pre>"; */
-
-// P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	$nama = trim((string) ($_POST["nama"] ?? ""));
 	$email = trim((string) ($_POST["email"] ?? ""));
@@ -33,12 +33,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	$prodi = trim((string) ($_POST["prodi"] ?? ""));
 	$pesan = trim((string) ($_POST["pesan"] ?? ""));
 
-	// Checkbox dapat mengirimkan lebih dari satu nilai.
 	if (!is_array($minat)) {
 		$minat = [];
 	}
 
-	// Menyimpan semua data formulir ke dalam satu larik asosiatif di session.
 	$_SESSION["form_data"] = [
 		"nama"         => $nama,
 		"email"        => $email,
@@ -53,8 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	header("Location: index.php#contact");
 	exit;
 }
-// P6: PHP dasar dan pemrograman sisi peladen
-// Bagian 1: Variabel dan konstanta
+
 $nim = "2611500069";
 $namaMahasiswa = "Surya Citra Febriyani";
 $programStudi = "TI";
@@ -67,13 +64,11 @@ $catatanTambahan = null;
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
 const PROFIL_GITHUB = "satpamal";
 
-// Bagian 2: Operator
 $batasSemester = 8;
 $sisaSemester = $batasSemester - $semester;
 $semesterValid = $semester >= 1 && $semester <= $batasSemester;
 $statusSemester = ($semesterValid && $statusAktif) ? "Sesuai rentang" : "Perlu diperiksa";
 
-// Bagian 3: Percabangan if-elseif-else
 if ($semester < 3) {
 	$keteranganSemester = "Semester awal";
 } elseif ($semester <= 6) {
@@ -97,7 +92,6 @@ switch ($programStudi) {
 		$fokusProgramStudi = "Belum ditentukan";
 }
 
-// P9: Larik terindeks untuk menyimpan teknologi web yang dipelajari.
 $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 ?>
 <!doctype html>
@@ -181,14 +175,9 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 					}
 					?>
 				</ol>
-				
- <!-- P9: contoh penggunaan array terindeks -->
-				<h3>Teknologi Web yang Dipelajari</h3>
 
-				<p>Teknologi pertama yang dipelajari:
-					 <?= bersihkan($teknologiWeb[0]); ?>
-					</p>
-					
+				<h3>Teknologi Web yang Dipelajari</h3>
+				<p>Teknologi pertama yang dipelajari: <?= bersihkan($teknologiWeb[0]); ?></p>
 				<p>Daftar teknologi yang dipelajari:</p>
 				<ul>
 					<?php foreach ($teknologiWeb as $teknologi): ?>
@@ -344,6 +333,46 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 					<p><strong>Pesan:</strong> <?= nl2br(bersihkan($_SESSION["form_data"]["pesan"])); ?></p>
 				</article>
 			<?php endif; ?>
+
+			<article class="database-result">
+				<h3>Data Kontak dari Database</h3>
+				<?php if (count($dataKontak) === 0): ?>
+					<p>Belum ada data kontak.</p>
+				<?php else: ?>
+					<div class="table-wrap">
+						<table class="data-table">
+							<thead>
+								<tr>
+									<th>ID</th>
+									<th>Nama</th>
+									<th>Email</th>
+									<th>Semester</th>
+									<th>Tanggal</th>
+									<th>Jenis Pesan</th>
+									<th>Minat</th>
+									<th>Prodi</th>
+									<th>Pesan</th>
+								</tr>
+							</thead>
+							<tbody>
+								<?php foreach ($dataKontak as $kontak): ?>
+									<tr>
+										<td><?= bersihkan($kontak["id"]); ?></td>
+										<td><?= bersihkan($kontak["nama"]); ?></td>
+										<td><?= bersihkan($kontak["email"]); ?></td>
+										<td><?= bersihkan($kontak["semester"]); ?></td>
+										<td><?= bersihkan($kontak["tanggal"]); ?></td>
+										<td><?= bersihkan($kontak["jenis_pesan"]); ?></td>
+										<td><?= bersihkan($kontak["minat"]); ?></td>
+										<td><?= bersihkan($kontak["prodi"]); ?></td>
+										<td><?= nl2br(bersihkan($kontak["pesan"])); ?></td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
+					</div>
+				<?php endif; ?>
+			</article>
 		</section>
 	</main>
 

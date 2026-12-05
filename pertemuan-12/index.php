@@ -134,8 +134,46 @@ if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
 		$_SESSION["form_values"] = $formValues;
 	} else {
 		unset($_SESSION["form_errors"], $_SESSION["form_values"]);
+
 		// Menggabungkan pilihan minat sebelum disimpan.
 		$minat = implode(", ", $minatValid);
+
+		// Menyiapkan kueri INSERT.
+		$sqlInsert = "INSERT INTO tbl_kontak_nim
+			(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+		$stmtInsert = mysqli_prepare($koneksi, $sqlInsert);
+		if ($stmtInsert === false) {
+			http_response_code(500);
+			die("Gagal menyiapkan kueri INSERT: " . mysqli_error($koneksi));
+		}
+
+		if (!mysqli_stmt_bind_param(
+			$stmtInsert,
+			"ssisssss",
+			$nama,
+			$email,
+			$semesterValid,
+			$tanggal,
+			$jenisPesan,
+			$minat,
+			$prodi,
+			$pesan
+		)) {
+			$errorDatabase = mysqli_stmt_error($stmtInsert);
+			mysqli_stmt_close($stmtInsert);
+			http_response_code(500);
+			die("Gagal mengikat parameter kueri INSERT: " . $errorDatabase);
+		}
+
+		if (!mysqli_stmt_execute($stmtInsert)) {
+			$errorDatabase = mysqli_stmt_error($stmtInsert);
+			mysqli_stmt_close($stmtInsert);
+			http_response_code(500);
+			die("Gagal menyimpan data kontak: " . $errorDatabase);
+		}
+
+		mysqli_stmt_close($stmtInsert);
 		$_SESSION["form_data"] = $formValues;
 	}
 

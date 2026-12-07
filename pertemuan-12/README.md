@@ -1,14 +1,10 @@
-# Pertemuan 12 - Materi Lanjutan Pemrograman Web
+# Pertemuan 12 - Formulir Kontak dan Validasi
 
-## Fokus Pembelajaran
-Halaman profil melanjutkan materi PHP dengan memvalidasi data formulir di sisi
-server sebelum menyimpan kiriman ke session.
+Formulir kontak divalidasi di PHP, lalu data yang valid disimpan ke tabel
+`tbl_kontak_nim` pada basis data `db_pwd_nim`. Pesan hasil dan input lama
+dikelola menggunakan session.
 
-## Catatan
-- Jalankan Apache dan MySQL melalui Laragon, lalu impor `db_pwd_nim.sql`.
-- Sesuaikan pengaturan koneksi di `Koneksi.php` bila konfigurasi lokal berbeda.
-- Validasi PHP tetap berjalan meskipun validasi JavaScript dilewati.
-
-## Tujuan
-Memastikan formulir menerima data dengan format yang sesuai sebelum hasilnya
-ditampilkan kembali.
+1. Jalankan Apache dan MySQL melalui Laragon.
+2. Impor [`db_pwd_nim.sql`](./db_pwd_nim.sql) melalui phpMyAdmin.
+3. Sesuaikan pengaturan di [`Koneksi.php`](./Koneksi.php) bila diperlukan.
+4. Buka `http://localhost/pwd/2611500069-PWD-TI1A-2627O/pertemuan-12/`.

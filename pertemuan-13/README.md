@@ -262,12 +262,12 @@ Tidak ada kendala pada penerapan nilai awal dan pengamanan keluaran.
 
 **Hasil pemeriksaan formulir edit:**
 
-| Elemen               | Data pada record       | Hasil tampilan                     |
-| -------------------- | ---------------------- | ---------------------------------- |
-| Radio jenis pesan    | Pertanyaan             | Pertanyaan terpilih; sesuai        |
-| Checkbox HTML        | Tidak dipilih          | Tidak dicentang; sesuai            |
-| Checkbox CSS         | Dipilih                | Dicentang; sesuai                  |
-| Select program studi | Teknik Informatika (TI) | TI terpilih; sesuai                |
+| Elemen               | Data pada record        | Hasil tampilan              |
+| -------------------- | ----------------------- | --------------------------- |
+| Radio jenis pesan    | Pertanyaan              | Pertanyaan terpilih; sesuai |
+| Checkbox HTML        | Tidak dipilih           | Tidak dicentang; sesuai     |
+| Checkbox CSS         | Dipilih                 | Dicentang; sesuai           |
+| Select program studi | Teknik Informatika (TI) | TI terpilih; sesuai         |
 
 **Pemeriksaan formulir tambah:**
 
@@ -285,3 +285,35 @@ untuk ditampilkan kembali setelah validasi gagal.
 
 **Catatan kendala:**
 Tidak ada kendala pada prefill pilihan maupun nilai awal formulir tambah.
+
+## G.5 Pengujian Mode Formulir Tambah dan Edit
+
+### 1. Mode Tambah
+
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+- Validasi JavaScript: Berfungsi
+
+### 2. Mode Edit
+
+- Data awal formulir: Sesuai
+- Tombol Kirim: Tidak ditampilkan
+- Tombol Batal: Tidak ditampilkan
+- Keterangan penyimpanan perubahan P14: Ditampilkan
+- Pengiriman formulir edit: Dicegah
+
+**Catatan hasil pengujian:**
+
+Mode tambah menampilkan tombol Kirim dan Batal serta menjalankan validasi JavaScript.
+Mode edit menampilkan data awal dan keterangan bahwa penyimpanan perubahan dikembangkan
+pada P14; tombol tidak ditampilkan dan pengiriman formulir dicegah.
+
+**Batas implementasi P13:**
+
+Formulir edit belum memiliki mekanisme penyimpanan perubahan. Operasi UPDATE akan dikembangkan
+pada P14.
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:**
+Tidak ada kendala pada tampilan kedua mode. Penyimpanan perubahan memang belum diterapkan di P13.

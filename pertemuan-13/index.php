@@ -340,6 +340,7 @@ if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
 
 $nilaiForm = $oldInput;
 $minatForm = $nilaiForm["minat"];
+$modeEdit = $editId !== null;
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
@@ -528,7 +529,10 @@ mysqli_free_result($hasilRead);
 				<a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub saya</a>.
 			</p>
 
-			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
+			<form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
+				<?= !$modeEdit ? 'data-validation="contact"' : '' ?>
+				action="index.php" method="post" novalidate
+				<?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
 					<?php if ($editId !== null): ?>
 						<input type="hidden" name="id" value="<?= bersihkan($editId); ?>" />
 						<p>Sedang mengedit data kontak ID <?= bersihkan($editId); ?>.</p>
@@ -596,11 +600,15 @@ mysqli_free_result($hasilRead);
 					<textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($nilaiForm["pesan"] ?? ""); ?></textarea>
 				</div>
 
-				<button type="submit"><?= $editId === null ? "Kirim" : "Simpan Perubahan"; ?></button>
-				<?php if ($editId !== null): ?>
-					<a href="index.php#contact">Batal edit</a>
+				<?php if ($modeEdit): ?>
+					<p>
+						Formulir edit sedang dalam tahap penyajian data.
+						Penyimpanan perubahan akan diterapkan pada P14.
+					</p>
+				<?php else: ?>
+					<button type="submit">Kirim</button>
+					<button type="reset">Batal</button>
 				<?php endif; ?>
-				<button type="reset">Batal</button>
 				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 			</form>
 

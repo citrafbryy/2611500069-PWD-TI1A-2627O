@@ -338,6 +338,9 @@ if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
 	exit;
 }
 
+$nilaiForm = $oldInput;
+$minatForm = $nilaiForm["minat"];
+
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
 $nim = "0344300002";
@@ -545,22 +548,22 @@ mysqli_free_result($hasilRead);
 
 				<div class="form-group">
 					<label for="nama">Nama Lengkap</label><br />
-					<input class="input-form" type="text" id="nama" name="nama" value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8"); ?>" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required />
+					<input class="input-form" type="text" id="nama" name="nama" value="<?= bersihkan($nilaiForm["nama"] ?? ""); ?>" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required />
 				</div>
 
 				<div class="form-group">
 					<label for="email">Email</label><br />
-					<input class="input-form" type="email" id="email" name="email" value="<?= bersihkan($oldInput["email"] ?? ""); ?>" placeholder="nama@email.com" required />
+					<input class="input-form" type="email" id="email" name="email" value="<?= bersihkan($nilaiForm["email"] ?? ""); ?>" placeholder="nama@email.com" required />
 				</div>
 
 				<div class="form-group">
 					<label for="semester">Semester</label><br />
-					<input class="input-form" type="number" id="semester" name="semester" value="<?= bersihkan($oldInput["semester"] ?? ""); ?>" min="1" max="14" required />
+					<input class="input-form" type="number" id="semester" name="semester" value="<?= bersihkan($nilaiForm["semester"] ?? ""); ?>" min="1" max="14" required />
 				</div>
 
 				<div class="form-group">
 					<label for="tanggal">Tanggal Kunjungan</label><br />
-					<input class="input-form" type="date" id="tanggal" name="tanggal" value="<?= bersihkan($oldInput["tanggal"] ?? ""); ?>" required />
+					<input class="input-form" type="date" id="tanggal" name="tanggal" value="<?= bersihkan($nilaiForm["tanggal"] ?? ""); ?>" required />
 				</div>
 
 				<div class="form-group">
@@ -573,9 +576,9 @@ mysqli_free_result($hasilRead);
 
 				<div class="form-group">
 					<p>Topik yang Diminati</p>
-					<input type="checkbox" id="minat-html" name="minat[]" value="HTML" <?= in_array("HTML", $oldInput["minat"], true) ? "checked" : ""; ?> />
+					<input type="checkbox" id="minat-html" name="minat[]" value="HTML" <?= in_array("HTML", $minatForm, true) ? "checked" : ""; ?> />
 					<label for="minat-html">HTML</label>
-					<input type="checkbox" id="minat-css" name="minat[]" value="CSS" <?= in_array("CSS", $oldInput["minat"], true) ? "checked" : ""; ?> />
+					<input type="checkbox" id="minat-css" name="minat[]" value="CSS" <?= in_array("CSS", $minatForm, true) ? "checked" : ""; ?> />
 					<label for="minat-css">CSS</label>
 				</div>
 
@@ -590,7 +593,7 @@ mysqli_free_result($hasilRead);
 
 				<div class="form-group">
 					<label for="pesan">Pesan</label><br />
-					<textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($oldInput["pesan"] ?? ""); ?></textarea>
+					<textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($nilaiForm["pesan"] ?? ""); ?></textarea>
 				</div>
 
 				<button type="submit"><?= $editId === null ? "Kirim" : "Simpan Perubahan"; ?></button>

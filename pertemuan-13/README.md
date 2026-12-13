@@ -179,10 +179,74 @@ SELECT * FROM tbl_kontak_nim WHERE id = ?
 
 ### 5. Catatan Hasil Pengujian
 
-Pengujian prepared statement berhasil mengambil record ID `4` dan memuatnya ke formulir edit.
-Saat ID `122` tidak ditemukan, aplikasi menampilkan pesan "Data kontak tidak ditemukan.".
+[Pengujian prepared statement berhasil mengambil record ID `4` dan memuatnya ke formulir edit.
+Saat ID `122` tidak ditemukan, aplikasi menampilkan pesan "Data kontak tidak ditemukan.".]
 
 **Status pengujian:** Berhasil
 
 **Catatan kendala:**
 Tidak ada kendala pada pengambilan record maupun penanganan ID yang tidak ditemukan.
+
+## G. 2 Pengolahan Data Minat untuk Checkbox
+
+**Kode pengolahan:**
+
+```php
+$minatForm = $oldInput["minat"];
+
+in_array("HTML", $minatForm, true);
+in_array("CSS", $minatForm, true);
+```
+
+**Hasil pemeriksaan kode:**
+
+- Saat record diedit, teks minat dari database dipisahkan dengan `explode(",", $recordMinat)` dan setiap nilainya dirapikan dengan `trim()`.
+- Hasilnya disimpan sebagai larik minat pada data edit, kemudian digunakan untuk mengisi `$oldInput["minat"]`.
+- Pada mode tambah, `$oldInput["minat"]` berasal dari nilai bawaan berupa larik kosong.
+- `$minatForm` menjadi sumber pengecekan checkbox; `in_array()` dengan perbandingan ketat memilih HTML atau CSS sesuai data.
+
+**Contoh perubahan data:**
+
+Data teks: `HTML, CSS`
+
+Hasil larik: `["HTML", "CSS"]`
+
+**Catatan hasil pemeriksaan:**
+
+Kode berhasil mengubah nilai minat dari database menjadi larik dan mempertahankan pilihan checkbox pada formulir edit. Pengujian record ID `4` memuat halaman edit dan menandai checkbox CSS sesuai data record.
+
+**Status pemeriksaan:** Sesuai
+
+**Catatan kendala:**
+Tidak ada kendala pada pengolahan maupun penampilan pilihan minat.
+
+## G.3 Penerapan Nilai Awal pada Input dan Textarea
+
+**Elemen formulir yang diperbarui:**
+
+| Elemen   | Sumber nilai             | Pengamanan keluaran |
+| -------- | ------------------------ | ------------------- |
+| Nama     | `$nilaiForm["nama"]`     | `bersihkan()`       |
+| Email    | `$nilaiForm["email"]`    | `bersihkan()`       |
+| Semester | `$nilaiForm["semester"]` | `bersihkan()`       |
+| Tanggal  | `$nilaiForm["tanggal"]`  | `bersihkan()`       |
+| Pesan    | `$nilaiForm["pesan"]`    | `bersihkan()`       |
+
+**Hasil pemeriksaan kode:**
+
+- Input nama: Sesuai
+- Input email: Sesuai
+- Input semester: Sesuai
+- Input tanggal: Sesuai
+- Textarea pesan: Sesuai
+
+**Catatan hasil pemeriksaan:**
+
+Kelima elemen menggunakan nilai dari `$nilaiForm` dan mengamankan keluarannya dengan
+`bersihkan()`. Nilai textarea pesan ditempatkan di antara tag pembuka dan penutup, bukan pada
+atribut `value`.
+
+**Status pemeriksaan:** Sesuai
+
+**Catatan kendala:**
+Tidak ada kendala pada penerapan nilai awal dan pengamanan keluaran.

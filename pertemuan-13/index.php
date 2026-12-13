@@ -568,9 +568,9 @@ mysqli_free_result($hasilRead);
 
 				<div class="form-group">
 					<p>Jenis Pesan</p>
-					<input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : ""; ?> required />
+					<input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : ""; ?> required />
 					<label for="pertanyaan">Pertanyaan</label>
-					<input type="radio" id="saran" name="jenis_pesan" value="saran" <?= ($oldInput["jenis_pesan"] ?? "") === "saran" ? "checked" : ""; ?> />
+					<input type="radio" id="saran" name="jenis_pesan" value="saran" <?= ($nilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : ""; ?> />
 					<label for="saran">Saran</label>
 				</div>
 
@@ -586,8 +586,8 @@ mysqli_free_result($hasilRead);
 					<label for="prodi">Program Studi</label><br />
 					<select class="input-form" id="prodi" name="prodi" required>
 						<option value="">-- Pilih Program Studi --</option>
-						<option value="SI" <?= ($oldInput["prodi"] ?? "") === "SI" ? "selected" : ""; ?>>Sistem Informasi</option>
-						<option value="TI" <?= ($oldInput["prodi"] ?? "") === "TI" ? "selected" : ""; ?>>Teknik Informatika</option>
+						<option value="SI" <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : ""; ?>>Sistem Informasi</option>
+						<option value="TI" <?= ($nilaiForm["prodi"] ?? "") === "TI" ? "selected" : ""; ?>>Teknik Informatika</option>
 					</select>
 				</div>
 

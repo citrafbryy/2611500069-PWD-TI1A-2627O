@@ -250,3 +250,38 @@ atribut `value`.
 
 **Catatan kendala:**
 Tidak ada kendala pada penerapan nilai awal dan pengamanan keluaran.
+
+## G.4 Pengujian Prefill Radio, Checkbox, dan Select
+
+**Data pilihan pada record yang diuji:**
+
+- ID record: 4
+- Jenis pesan: Pertanyaan
+- Minat: CSS
+- Program studi: Teknik Informatika (TI)
+
+**Hasil pemeriksaan formulir edit:**
+
+| Elemen               | Data pada record       | Hasil tampilan                     |
+| -------------------- | ---------------------- | ---------------------------------- |
+| Radio jenis pesan    | Pertanyaan             | Pertanyaan terpilih; sesuai        |
+| Checkbox HTML        | Tidak dipilih          | Tidak dicentang; sesuai            |
+| Checkbox CSS         | Dipilih                | Dicentang; sesuai                  |
+| Select program studi | Teknik Informatika (TI) | TI terpilih; sesuai                |
+
+**Pemeriksaan formulir tambah:**
+
+- Radio jenis pesan: Tidak ada yang terpilih pada nilai awal; sesuai.
+- Checkbox minat: Tidak ada yang dicentang pada nilai awal; sesuai.
+- Select program studi: Opsi placeholder tampil pada nilai awal; sesuai.
+
+**Catatan hasil pengujian:**
+
+Formulir edit ID `4` menampilkan pilihan radio, checkbox, dan program studi sesuai data
+record. Pada formulir tambah, pilihan dimulai dari nilai kosong; nilai isian lama disiapkan
+untuk ditampilkan kembali setelah validasi gagal.
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:**
+Tidak ada kendala pada prefill pilihan maupun nilai awal formulir tambah.

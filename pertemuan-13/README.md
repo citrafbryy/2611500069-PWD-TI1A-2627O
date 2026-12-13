@@ -46,25 +46,23 @@ status : Berhasil
 - Penyajian data kontak: [Data berhasil ditampilkan]
 
 **Catatan hasil pemeriksaan:**
-[Tuliskan hasil pemeriksaan aktual, termasuk kendala yang ditemukan. Jika seluruh pemeriksaan
-berhasil, jelaskan bahwa aplikasi P13 dapat diakses melalui localhost dan data kontak dapat
-ditampilkan.]
+[Aplikasi P13 dapat diakses melalui `localhost` dan data kontak berhasil ditampilkan.
+Tidak ada kendala pada halaman utama maupun pengambilan data kontak saat pemeriksaan.]
 
-**Status pemeriksaan:** [Berhasil/Belum berhasil]
+**Status pemeriksaan:** [Berhasil]
 
 **Catatan kendala:**
-
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+[Tidak ada kendala pada pemeriksaan struktur direktori dan lingkungan pengembangan.]
 
 ## B.3 Pemeriksaan Basis Data dan Tabel Kontak
 
-- Nama basis data: db_pwd_nim
-- Nama tabel: tbl_kontak_nim
+- Nama basis data: db_pwd_2611500069
+- Nama tabel: tbl_kontak_2611500069
 - Atribut primary key: id
 - Tipe data id: INT
 - AUTO_INCREMENT: Ya
-- Jumlah record saat pemeriksaan: [isi jumlah aktual]
-- Record yang tersedia untuk pengujian: [isi ID aktual]
+- Jumlah record saat pemeriksaan:[3 record]
+- Record yang tersedia untuk pengujian: [ID 1, 2, dan 4]
 
 Hasil pemeriksaan:
 
@@ -73,7 +71,7 @@ Hasil pemeriksaan:
 - Primary key dan AUTO_INCREMENT sesuai: Ya
 - Record kontak tersedia: Ya
 
-Catatan: [Tuliskan kendala jika ditemukan.]
+Catatan: [Tidak ada kendala; basis data dan tabel kontak tersedia, dan data kontak berhasil ditampilkan.]
 
 ## D.3 Pengujian Tautan Edit dan Pengiriman Primary Key
 
@@ -110,7 +108,81 @@ operasi `UPDATE`.
 [Tuliskan hasil aktual. Jelaskan apakah ID valid tidak menghasilkan pesan kesalahan validasi dan
 apakah nilai `abc` serta `0` menghasilkan pesan `ID data tidak valid.`.]
 
-**Status pengujian:** [Berhasil/Belum berhasil]
+**Status pengujian:** [Berhasil]
 
 **Catatan kendala:**
-["tulisan id data tidak valid tidak muncul saat di uji".]
+[Kendala sebelumnya, yaitu pesan "ID data tidak valid." tidak muncul, telah diperbaiki.
+Pengujian `id=abc` dan `id=0` kini menampilkan pesan tersebut.]
+
+## E.4 Pengujian Penerimaan dan Validasi Primary Key melalui GET
+
+**Hasil pengujian:**
+| Parameter ID | Kondisi yang Diuji | Hasil Aktual |
+| ------------ | ------------------------ | ------------------------ |
+| `9` | Bilangan bulat positif | Lolos validasi; record dengan ID tersebut tidak ditemukan |
+| `abc` | Bukan bilangan bulat | Ditolak; pesan "ID data tidak valid." ditampilkan |
+| `0` | Di bawah batas minimal 1 | Ditolak; pesan "ID data tidak valid." ditampilkan |
+
+**Contoh URL yang diuji:**
+
+- ID valid: `index.php?id=9#contact`
+- ID tidak valid: `index.php?id=abc#contact`
+- ID tidak valid: `index.php?id=0#contact`
+
+**Catatan hasil pengujian:**
+ID `9` lolos validasi format dan tidak menampilkan pesan "ID data tidak valid.", tetapi record
+dengan ID tersebut tidak ditemukan. Nilai `abc` dan `0` ditolak dan menampilkan pesan
+"ID data tidak valid.".
+
+**Status pengujian:** [Berhasil]
+
+**Catatan kendala:**
+Tidak ada kendala pada validasi ID. ID `9` lolos validasi format, tetapi record tersebut
+tidak tersedia di basis data; nilai `abc` dan `0` ditolak sesuai harapan.
+
+## F.7 Pengujian Pengambilan Satu Record Menggunakan MySQLi Prepared Statement
+
+### 1. Kueri SELECT
+
+Kueri yang digunakan untuk mengambil satu record berdasarkan primary key:
+
+```sql
+SELECT * FROM tbl_kontak_nim WHERE id = ?
+```
+
+### 2. Penggunaan MySQLi Prepared Statement
+
+- `mysqli_prepare()`: menyiapkan statement SELECT.
+- `mysqli_stmt_bind_param()`: mengikat parameter ID menggunakan tipe `i` (integer).
+- `mysqli_stmt_execute()`: menjalankan statement.
+- `mysqli_stmt_get_result()`: mengambil hasil kueri.
+- `mysqli_fetch_assoc()`: mengambil satu record dalam bentuk larik asosiatif.
+- `mysqli_free_result()`: melepaskan hasil kueri.
+- `mysqli_stmt_close()`: menutup statement.
+
+### 3. Penanganan Kondisi
+
+| Kondisi                   | Pesan aplikasi                           |
+| ------------------------- | ---------------------------------------- |
+| Persiapan statement gagal | Kueri pengambilan data gagal disiapkan.  |
+| Eksekusi kueri gagal      | Kueri pengambilan data gagal dijalankan. |
+| Hasil kueri gagal dibaca  | Hasil pengambilan data gagal dibaca.     |
+| Record tidak ditemukan    | Data dengan ID tersebut tidak ditemukan. |
+| Record ditemukan          | Data berhasil ditemukan.                 |
+
+### 4. Hasil Pengujian
+
+| ID yang Diuji | Kondisi Record        | Pesan Aktual                              | Hasil  |
+| ------------- | --------------------- | ----------------------------------------- | ------ |
+| 4             | Record tersedia       | Formulir edit untuk ID 4 berhasil dimuat. | Sesuai |
+| 122           | Record tidak tersedia | Data kontak tidak ditemukan.              | Sesuai |
+
+### 5. Catatan Hasil Pengujian
+
+Pengujian prepared statement berhasil mengambil record ID `4` dan memuatnya ke formulir edit.
+Saat ID `122` tidak ditemukan, aplikasi menampilkan pesan "Data kontak tidak ditemukan.".
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:**
+Tidak ada kendala pada pengambilan record maupun penanganan ID yang tidak ditemukan.

@@ -124,3 +124,80 @@ formulir tambah.]
 
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data
+
+Materi yang telah dipelajari:
+
+1. Alur UPDATE tahap kedua.
+2. Pengiriman data formulir edit menggunakan POST.
+3. Pemeriksaan metode permintaan dan aksi formulir.
+4. Validasi primary key sebelum UPDATE.
+5. Normalisasi dan validasi data masukan.
+6. Penyimpanan perubahan menggunakan MySQLi Prepared Statement.
+7. Pola Post - Redirect - Get (PRG) dan flash message.
+8. Pemertahanan nilai masukan menggunakan session.
+9. Verifikasi perubahan melalui operasi READ.
+
+**Hasil pemahaman:**
+
+[Tuliskan ringkasan pemahaman mengenai alur UPDATE P14 dan hubungan setiap tahap pemrosesan.]
+
+**Status pembelajaran:** [Selesai/Belum selesai]
+
+**Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur
+pengembangan P14.
+
+## D.1 Pemeriksaan Struktur Formulir Edit
+
+- Berkas yang diperiksa: `index.php`
+- Elemen formulir: `#contactForm`
+- Metode formulir: `POST`
+- Tujuan pengiriman: `index.php`
+- Pencegahan pengiriman pada mode edit: [Ditemukan /Tidak ditemukan]
+- Data lama pada formulir edit: [Ditampilkan/Tidak ditampilkan]
+- Tombol formulir tambah: [Tersedia/Tidak tersedia]
+
+**Hasil pemeriksaan aktual:**
+
+[Tuliskan hasil pemeriksaan struktur formulir pada mode tambah dan edit.]
+
+**Status pemeriksaan:** [Selesai/Belum selesai]
+
+## D.2 Mengaktifkan Pengiriman Formulir Edit
+
+- Berkas: `index.php`
+- Lokasi perubahan: Elemen pembuka `#contactForm`
+- Metode pengiriman: `POST`
+- Atribut `onsubmit="return false;"`: [Sudah dihapus/Belum dihapus]
+
+**Hasil pemeriksaan aktual:**
+
+[Tuliskan hasil pemeriksaan kode setelah atribut pencegah pengiriman dihapus.]
+
+**Status:** [Selesai/Belum selesai]
+
+**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan
+pada tahap berikutnya.
+
+## D.3 Menambahkan Aksi Formulir dan Primary Key
+
+- Berkas: `index.php`
+- Lokasi penambahan: Setelah elemen pembuka `<form>` dan sebelum `form - feedback`.
+- Input tersembunyi `aksi`: [Sudah ditambahkan/Belum ditambahkan]
+- Input tersembunyi `id` pada mode edit: [Sudah ditambahkan/Belum ditambahkan]
+
+**Hasil pemeriksaan formulir edit:**
+
+- Nilai `aksi`: [update/Tidak sesuai]
+- Nilai `id`: [Isi ID record yang diperiksa]
+
+**Hasil pemeriksaan formulir tambah:**
+
+- Nilai `aksi`: [tambah/Tidak sesuai]
+
+**Status:** [Selesai/Belum selesai]
+
+**Catatan kendala:**
+
+[ Tuliskan kendala yang ditemukan atau "Tidak ada".]

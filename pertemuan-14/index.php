@@ -533,8 +533,14 @@ mysqli_free_result($hasilRead);
          <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
          action="index.php" method="post" novalidate>
 				<?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
+				<?php if ($modeEdit && $editRecord !== null): ?>
+					<input type="hidden" name="aksi" value="update" />
+					<input type="hidden" name="id" value="<?= bersihkan($editId); ?>" />
+				<?php elseif (!$modeEdit): ?>
+					<input type="hidden" name="aksi" value="tambah" />
+				<?php endif; ?>
+
 					<?php if ($editId !== null): ?>
-						<input type="hidden" name="id" value="<?= bersihkan($editId); ?>" />
 						<p>Sedang mengedit data kontak ID <?= bersihkan($editId); ?>.</p>
 					<?php endif; ?>
 

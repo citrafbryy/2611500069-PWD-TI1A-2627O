@@ -240,3 +240,78 @@ pada tahap berikutnya.
 [Tuliskan hasil pemeriksaan kode.]
 
 **Status:** [Selesai/Belum selesai]
+
+## E.2 Pemeriksaan Aksi Formulir
+
+- Berkas: `index.php`
+- Variabel aksi: `$aksiForm`
+- Nilai yang diizinkan: `tambah` dan `update`
+- Pemeriksaan menggunakan: `in_array()`
+- Penanganan aksi tidak valid: Session, redirect, dan `exit`.
+
+**Hasil pemeriksaan aktual:**
+
+[Tuliskan hasil pemeriksaan penempatan kode dan kesesuaian nilai aksi dengan hidden input
+formulir.]
+
+**Status:** [Selesai/Belum selesai]
+
+**Catatan kendala:**
+
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## E.3 Validasi Primary Key
+
+- Berkas: `index.php`
+- Variabel masukan: `$idInput`
+- Variabel hasil validasi: `$idUpdate`
+- Sumber nilai: `$_POST["id"]`
+- Fungsi validasi: `FILTER_VALIDATE_INT`
+- Batas minimum: `1`
+- Penanganan primary key tidak valid: Session, redirect, dan `exit`.
+
+**Hasil pemeriksaan aktual:**
+
+[Tuliskan hasil pemeriksaan kode dan posisi validasi primary key.]
+
+**Status:** [Selesai/Belum selesai]
+
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
+
+**Hasil pemeriksaan kode:**
+
+- Aksi formulir tidak valid: [Ditangani/Belum ditangani]
+- Primary key tidak valid: [Ditangani/Belum ditangani]
+- Pesan kesalahan disimpan melalui session: [Ya/Tidak]
+- Redirect dilakukan: [Ya/Tidak]
+- Pemrosesan dihentikan menggunakan `exit`: [Ya/Tidak]
+- Urutan pemeriksaan: [Sesuai/Belum sesuai]
+
+**Catatan hasil pemeriksaan:**
+
+[Tuliskan hasil pemeriksaan aktual terhadap struktur blok POST.]
+
+**Status:** [Selesai/Belum selesai]
+
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## F.1 Pengambilan Data Masukan Formulir
+
+- Berkas: `index.php`
+- Sumber data: `$_POST`
+- Data teks: nama, email, semester, tanggal, jenis pesan, program studi, dan pesan.
+- Data checkbox: `minat`
+- Pemeriksaan tipe data: `is_string()` dan `is_array()`
+- Pembatasan pilihan checkbox: `HTML` dan `CSS`
+- Penghapusan pilihan ganda: `array_unique()`
+
+**Hasil pemeriksaan aktual:**
+
+[Tuliskan hasil pemeriksaan kode pengambilan data formulir.]
+
+**Status:** [Selesai/Belum selesai]
+
+**Catatan kendala:**
+
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]

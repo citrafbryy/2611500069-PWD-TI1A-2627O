@@ -39,9 +39,35 @@ $oldInput["minat"] = is_array($oldInput["minat"]) ? $oldInput["minat"] : [];
 $formValues = $oldInput;
 
 $requestMethod = $_SERVER["REQUEST_METHOD"] ?? "GET";
-$editIdInput = $requestMethod === "POST"
-	? ($_POST["id"] ?? null)
-	: ($_GET["id"] ?? null);
+$aksiForm = "";
+$idUpdate = null;
+if ($requestMethod === "POST") {
+	$aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
+	if (!in_array($aksiForm, ["tambah", "update"], true)) {
+		$_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
+		header("Location: index.php#contact");
+		exit;
+	}
+
+	if ($aksiForm === "update") {
+		$idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
+		$idUpdate = filter_var(
+			$idInput,
+			FILTER_VALIDATE_INT,
+			["options" => ["min_range" => 1]]
+		);
+		if ($idUpdate === false) {
+			$_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
+			header("Location: index.php#contact");
+			exit;
+		}
+		$editIdInput = $idUpdate;
+	} else {
+		$editIdInput = null;
+	}
+} else {
+	$editIdInput = $_GET["id"] ?? null;
+}
 $editId = null;
 $editRecord = null;
 $pesanEditId = "";
@@ -146,57 +172,21 @@ if ($editIdInput !== null && $editIdInput !== "") {
 
 // P12/P14: Memproses formulir tambah dan edit.
 $errors = [];
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
- // P14
- $aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
- $idUpdate = null;
+if ($requestMethod === "POST") {
+	if ($aksiForm === "update" && ($editRecord === null || $editId !== $idUpdate)) {
+		$_SESSION["form_errors"] = ["Data kontak yang akan diperbarui tidak ditemukan."];
+		header("Location: index.php#contact");
+		exit;
+	}
 
-// P14: Memastikan aksi formulir sesuai dengan operasi yang diizinkan.
-if (!in_array($aksiForm, ["tambah", "update"], true)) {
-  $_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
-  $_SESSION["blokir_form"] = true;
-  header("Location: index.php#contact");
-  exit;
-}
-
-// P14: Memvalidasi primary key sebelum proses UPDATE.
-if ($aksiForm === "update") {
-  $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
-  $idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
-
-  if ($idUpdate === false) {
-    $_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
-    $_SESSION["old_input"] = [];
-    $_SESSION["blokir_form"] = true;
-    header("Location: index.php#contact");
-    exit;
-  }
-}
-  // Kode pengambilan dan pemrosesan data formulir dilanjutkan pada bagian F.
-}
-
-	// Mengambil data teks dari formulir.
-	$nama = is_string($_POST["nama"] ?? null)
-		? trim($_POST["nama"])
-		: "";
-	$email = is_string($_POST["email"] ?? null)
-		? trim($_POST["email"])
-		: "";
-	$semesterForm = is_string($_POST["semester"] ?? null)
-		? trim($_POST["semester"])
-		: "";
-	$tanggal = is_string($_POST["tanggal"] ?? null)
-		? trim($_POST["tanggal"])
-		: "";
-	$jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
-		? trim($_POST["jenis_pesan"])
-		: "";
-	$prodi = is_string($_POST["prodi"] ?? null)
-		? trim($_POST["prodi"])
-		: "";
-	$pesan = is_string($_POST["pesan"] ?? null)
-		? trim($_POST["pesan"])
-		: "";
+	// Mengambil data teks dari formulir tambah maupun edit.
+	$nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
+	$email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
+	$semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
+	$tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : "";
+	$jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
+	$prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
+	$pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
 
 	$formValues = array_merge($formValues, [
 		"nama" => $nama,
@@ -219,6 +209,7 @@ if ($aksiForm === "update") {
 			}
 		}
 	}
+	$minatValid = array_values(array_unique($minatValid));
 	$formValues["minat"] = $minatValid;
 	$oldInput = $formValues;
 
@@ -277,8 +268,8 @@ if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
 	if ($errors !== []) {
 		$_SESSION["form_errors"] = $errors;
 		$_SESSION["old_input"] = $oldInput;
-		if ($editId !== null) {
-			$_SESSION["edit_id"] = $editId;
+		if ($aksiForm === "update") {
+			$_SESSION["edit_id"] = $idUpdate;
 		}
 		unset($_SESSION["status_validasi"]);
 	} else {
@@ -287,7 +278,7 @@ if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
 		// Menggabungkan pilihan minat sebelum disimpan.
 		$minat = implode(", ", $minatValid);
 
-		if ($editId === null) {
+		if ($aksiForm === "tambah") {
 			$sqlSimpan = "INSERT INTO tbl_kontak_nim
 				(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
 				VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -303,7 +294,7 @@ if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
 
 		if ($stmt === false) {
 			$errorDatabase = "Gagal menyiapkan kueri penyimpanan: " . mysqli_error($koneksi);
-		} elseif ($editId === null) {
+		} elseif ($aksiForm === "tambah") {
 			if (!mysqli_stmt_bind_param(
 				$stmt,
 				"ssisssss",
@@ -329,7 +320,7 @@ if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
 			$minat,
 			$prodi,
 			$pesan,
-			$editId
+			$idUpdate
 		)) {
 			$errorDatabase = "Gagal mengikat parameter kueri UPDATE: " . mysqli_stmt_error($stmt);
 		}
@@ -346,12 +337,12 @@ if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
 			error_log($errorDatabase);
 			$_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
 			$_SESSION["old_input"] = $oldInput;
-			if ($editId !== null) {
-				$_SESSION["edit_id"] = $editId;
+			if ($aksiForm === "update") {
+				$_SESSION["edit_id"] = $idUpdate;
 			}
 			unset($_SESSION["status_validasi"]);
 		} else {
-			$_SESSION["status_validasi"] = $editId === null
+			$_SESSION["status_validasi"] = $aksiForm === "tambah"
 				? "Data berhasil disimpan ke database."
 				: "Data kontak berhasil diperbarui.";
 			$_SESSION["form_data"] = $formValues;
@@ -360,8 +351,8 @@ if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
 	}
 
 	$redirectUrl = "index.php";
-	if (isset($_SESSION["form_errors"]) && $editId !== null) {
-		$redirectUrl .= "?id=" . $editId;
+	if (isset($_SESSION["form_errors"]) && $aksiForm === "update") {
+		$redirectUrl .= "?id=" . $idUpdate;
 	}
 	header("Location: " . $redirectUrl . "#contact");
 	exit;

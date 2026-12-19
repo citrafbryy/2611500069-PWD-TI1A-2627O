@@ -530,9 +530,8 @@ mysqli_free_result($hasilRead);
 			</p>
 
 			<form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
-         <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
-         action="index.php" method="post" novalidate>
-				<?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
+				<?= !$modeEdit ? 'data-validation="contact"' : '' ?>
+				action="index.php" method="post" novalidate>
 				<?php if ($modeEdit && $editRecord !== null): ?>
 					<input type="hidden" name="aksi" value="update" />
 					<input type="hidden" name="id" value="<?= bersihkan($editId); ?>" />
@@ -540,9 +539,9 @@ mysqli_free_result($hasilRead);
 					<input type="hidden" name="aksi" value="tambah" />
 				<?php endif; ?>
 
-					<?php if ($editId !== null): ?>
-						<p>Sedang mengedit data kontak ID <?= bersihkan($editId); ?>.</p>
-					<?php endif; ?>
+				<?php if ($editId !== null): ?>
+					<p>Sedang mengedit data kontak ID <?= bersihkan($editId); ?>.</p>
+				<?php endif; ?>
 
 				<?php if (count($errors) > 0): ?>
 					<ul class="form-feedback-error">
@@ -606,12 +605,10 @@ mysqli_free_result($hasilRead);
 					<textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($nilaiForm["pesan"] ?? ""); ?></textarea>
 				</div>
 
-				<?php if ($modeEdit): ?>
-					<p>
-						Formulir edit sedang dalam tahap penyajian data.
-						Penyimpanan perubahan akan diterapkan pada P14.
-					</p>
-				<?php else: ?>
+				<?php if ($modeEdit && $editRecord !== null): ?>
+					<button type="submit">Simpan Perubahan</button>
+					<a href="index.php#contact">Batal</a>
+				<?php elseif (!$modeEdit): ?>
 					<button type="submit">Kirim</button>
 					<button type="reset">Batal</button>
 				<?php endif; ?>

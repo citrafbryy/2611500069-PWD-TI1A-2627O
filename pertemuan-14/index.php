@@ -263,156 +263,134 @@ if ($requestMethod === "POST") {
 		$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 	}
 
-	if ($errors !== []) {
+	if (count($errors) > 0) {
 		$_SESSION["form_errors"] = $errors;
 		$_SESSION["old_input"] = $oldInput;
 		if ($aksiForm === "update") {
 			$_SESSION["edit_id"] = $idUpdate;
 		}
 		unset($_SESSION["status_validasi"]);
-	} else {
+	} elseif ($aksiForm === "update") {
 		unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+
+		// Memastikan primary key valid benar-benar menunjuk record yang ada.
+		$sqlCek = "SELECT id FROM tbl_kontak_nim WHERE id = ?";
+		$stmtCek = mysqli_prepare($koneksi, $sqlCek);
+		$recordAda = false;
 		$errorDatabase = null;
-
-		if ($aksiForm === "tambah") {
-			// Menggabungkan pilihan minat sebelum disimpan.
-			$minat = implode(", ", $minatValid);
-			$sqlSimpan = "INSERT INTO tbl_kontak_nim
-				(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
-				VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-		} elseif ($aksiForm === "update") {
-			// Memastikan primary key valid benar-benar menunjuk record yang ada.
-			$sqlCek = "SELECT id FROM tbl_kontak_nim WHERE id = ?";
-			$stmtCek = mysqli_prepare($koneksi, $sqlCek);
-			if ($stmtCek === false) {
-				http_response_code(500);
-				die("Gagal menyiapkan pemeriksaan record: " . mysqli_error($koneksi));
-			}
-
+		if ($stmtCek) {
 			if (!mysqli_stmt_bind_param($stmtCek, "i", $idUpdate)) {
 				$errorDatabase = mysqli_stmt_error($stmtCek);
-				mysqli_stmt_close($stmtCek);
-				http_response_code(500);
-				die("Gagal mengikat ID pemeriksaan record: " . $errorDatabase);
-			}
-
-			if (!mysqli_stmt_execute($stmtCek)) {
-				$errorDatabase = mysqli_stmt_error($stmtCek);
-				mysqli_stmt_close($stmtCek);
-				http_response_code(500);
-				die("Gagal memeriksa keberadaan record: " . $errorDatabase);
-			}
-
-			$hasilCek = mysqli_stmt_get_result($stmtCek);
-			if ($hasilCek === false) {
-				$errorDatabase = mysqli_stmt_error($stmtCek);
-				mysqli_stmt_close($stmtCek);
-				http_response_code(500);
-				die("Gagal membaca hasil pemeriksaan record: " . $errorDatabase);
-			}
-
-			$recordAda = mysqli_num_rows($hasilCek) === 1;
-			mysqli_free_result($hasilCek);
-			mysqli_stmt_close($stmtCek);
-
-			if (!$recordAda) {
-				$_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
-				$_SESSION["old_input"] = $oldInput;
-				$_SESSION["edit_id"] = $idUpdate;
-				unset($_SESSION["status_validasi"]);
-				header("Location: index.php?id=" . $idUpdate . "#contact");
-				exit;
-			} else {
-				// Menggabungkan pilihan minat sebelum menyiapkan UPDATE.
-				$minat = implode(", ", $minatValid);
-				$sqlUpdate = "UPDATE tbl_kontak_nim
-					SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?,
-						minat = ?, prodi = ?, pesan = ?
-					WHERE id = ?";
-				$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
-				if ($stmtUpdate) {
-					if (!mysqli_stmt_bind_param(
-						$stmtUpdate,
-						"ssisssssi",
-						$nama,
-						$email,
-						$semesterValid,
-						$tanggal,
-						$jenisPesan,
-						$minat,
-						$prodi,
-						$pesan,
-						$idUpdate
-					)) {
-						$errorDatabase = "Gagal mengikat parameter kueri UPDATE: " . mysqli_stmt_error($stmtUpdate);
-					}
+			} elseif (mysqli_stmt_execute($stmtCek)) {
+				$hasilCek = mysqli_stmt_get_result($stmtCek);
+				if ($hasilCek === false) {
+					$errorDatabase = mysqli_stmt_error($stmtCek);
+				} else {
+					$recordAda = mysqli_num_rows($hasilCek) === 1;
+					mysqli_free_result($hasilCek);
 				}
+			} else {
+				$errorDatabase = mysqli_stmt_error($stmtCek);
 			}
+			mysqli_stmt_close($stmtCek);
 		} else {
-			http_response_code(400);
-			die("Aksi formulir tidak valid.");
+			$errorDatabase = mysqli_error($koneksi);
 		}
 
-		if ($aksiForm === "update") {
+		if (!$recordAda) {
+			if ($errorDatabase !== null) {
+				error_log("Gagal memeriksa keberadaan record: " . $errorDatabase);
+			}
+			$_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
+			$_SESSION["old_input"] = $oldInput;
+			$_SESSION["edit_id"] = $idUpdate;
+			unset($_SESSION["status_validasi"]);
+		} else {
+			$minat = implode(", ", $minatValid);
+			$sqlUpdate = "UPDATE tbl_kontak_nim
+				SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?,
+					minat = ?, prodi = ?, pesan = ?
+				WHERE id = ?";
+			$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
 			if ($stmtUpdate) {
-				if ($errorDatabase === null) {
-					if (mysqli_stmt_execute($stmtUpdate)) {
-						$_SESSION["status_validasi"] = "Perubahan data berhasil disimpan.";
-						$_SESSION["form_data"] = $formValues;
-						unset($_SESSION["form_errors"], $_SESSION["old_input"], $_SESSION["edit_id"]);
-					} else {
+				if (!mysqli_stmt_bind_param(
+					$stmtUpdate,
+					"ssisssssi",
+					$nama,
+					$email,
+					$semesterValid,
+					$tanggal,
+					$jenisPesan,
+					$minat,
+					$prodi,
+					$pesan,
+					$idUpdate
+				)) {
+					$errorDatabase = mysqli_stmt_error($stmtUpdate);
+				}
+
+				if ($errorDatabase === null && mysqli_stmt_execute($stmtUpdate)) {
+					$_SESSION["status_validasi"] = "Perubahan data berhasil disimpan.";
+					$_SESSION["form_data"] = $formValues;
+					unset($_SESSION["form_errors"], $_SESSION["old_input"], $_SESSION["edit_id"]);
+				} else {
+					if ($errorDatabase === null) {
 						$errorDatabase = mysqli_stmt_error($stmtUpdate);
-						$_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
-						$_SESSION["old_input"] = $oldInput;
-						$_SESSION["edit_id"] = $idUpdate;
-						unset($_SESSION["status_validasi"]);
 					}
+					error_log("Gagal menyimpan perubahan data: " . $errorDatabase);
+					$_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
+					$_SESSION["old_input"] = $oldInput;
+					$_SESSION["edit_id"] = $idUpdate;
+					unset($_SESSION["status_validasi"]);
 				}
 				mysqli_stmt_close($stmtUpdate);
 			} else {
-				$errorDatabase = "Gagal menyiapkan kueri UPDATE: " . mysqli_error($koneksi);
+				error_log("Gagal menyiapkan kueri UPDATE: " . mysqli_error($koneksi));
+				$_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."];
+				$_SESSION["old_input"] = $oldInput;
+				$_SESSION["edit_id"] = $idUpdate;
+				unset($_SESSION["status_validasi"]);
 			}
-		} else {
-			$stmt = mysqli_prepare($koneksi, $sqlSimpan);
-			if ($stmt === false) {
-				$errorDatabase = "Gagal menyiapkan kueri INSERT: " . mysqli_error($koneksi);
-			} elseif (!mysqli_stmt_bind_param(
-				$stmt,
-				"ssisssss",
-				$nama,
-				$email,
-				$semesterValid,
-				$tanggal,
-				$jenisPesan,
-				$minat,
-				$prodi,
-				$pesan
-			)) {
-				$errorDatabase = "Gagal mengikat parameter kueri INSERT: " . mysqli_stmt_error($stmt);
-			}
+		}
+	} else {
+		unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+		$errorDatabase = null;
+		$minat = implode(", ", $minatValid);
+		$sqlSimpan = "INSERT INTO tbl_kontak_nim
+			(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+		$stmt = mysqli_prepare($koneksi, $sqlSimpan);
+		if ($stmt === false) {
+			$errorDatabase = mysqli_error($koneksi);
+		} elseif (!mysqli_stmt_bind_param(
+			$stmt,
+			"ssisssss",
+			$nama,
+			$email,
+			$semesterValid,
+			$tanggal,
+			$jenisPesan,
+			$minat,
+			$prodi,
+			$pesan
+		)) {
+			$errorDatabase = mysqli_stmt_error($stmt);
+		}
 
-			if ($stmt !== false && $errorDatabase === null && !mysqli_stmt_execute($stmt)) {
-				$errorDatabase = "Gagal menyimpan data kontak: " . mysqli_stmt_error($stmt);
-			}
+		if ($stmt !== false && $errorDatabase === null && !mysqli_stmt_execute($stmt)) {
+			$errorDatabase = mysqli_stmt_error($stmt);
+		}
 
-			if ($stmt !== false) {
-				mysqli_stmt_close($stmt);
-			}
+		if ($stmt !== false) {
+			mysqli_stmt_close($stmt);
 		}
 
 		if ($errorDatabase !== null) {
-			error_log($errorDatabase);
-			if ($aksiForm === "update") {
-				$_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
-			} else {
-				$_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
-			}
+			error_log("Gagal menyimpan data kontak: " . $errorDatabase);
+			$_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
 			$_SESSION["old_input"] = $oldInput;
-			if ($aksiForm === "update") {
-				$_SESSION["edit_id"] = $idUpdate;
-			}
 			unset($_SESSION["status_validasi"]);
-		} elseif ($aksiForm === "tambah") {
+		} else {
 			$_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
 			$_SESSION["form_data"] = $formValues;
 			unset($_SESSION["form_errors"], $_SESSION["old_input"], $_SESSION["edit_id"]);

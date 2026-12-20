@@ -212,7 +212,6 @@ ditambahkan pada formulir sesuai mode.
 
 **Status:** Selesai
 
-
 **Catatan kendala:**
 
 Tidak ada kendala pada pemeriksaan nilai hidden input untuk mode tambah dan edit.
@@ -517,3 +516,18 @@ dan nilai formulir lama. Statement ditutup setelah proses execute.
 
 **Status:** Selesai berdasarkan pemeriksaan kode. UPDATE berhasil tidak dijalankan saat verifikasi
 agar record database tidak berubah.
+
+## G.5 Eksekusi Kueri UPDATE
+
+- Fungsi eksekusi: `mysqli_stmt_execute()`
+- Statement: `$stmtUpdate`
+- Pesan keberhasilan: `$_SESSION["status_validasi"]`
+- Pesan kegagalan: `$_SESSION["form_errors"]`
+- Pemertahanan nilai masukan: `$_SESSION["old_input"]`
+- Penutupan statement: `mysqli_stmt_close()`
+
+**Hasil pemeriksaan aktual:**
+
+[Tuliskan hasil pemeriksaan struktur eksekusi dan penanganan hasil UPDATE.]
+
+**Status:** [Selesai/Belum selesai]

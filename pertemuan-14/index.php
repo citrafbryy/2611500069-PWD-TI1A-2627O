@@ -188,23 +188,15 @@ if ($requestMethod === "POST") {
 	$prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
 	$pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
 
-	// Menyimpan input untuk ditampilkan kembali jika validasi gagal.
-  $oldInput = [
-   "nama" => $nama,
-   "email" => $email,
-   "semester" => $semesterForm,
-   "tanggal" => $tanggal,
-   "jenis_pesan" => $jenisPesan,
-   "minat" => $minatValid,
-   "prodi" => $prodi,
- ];
-
- if (count($errors) > 0) {
- // Menyimpan pesan kesalahan dan input lama ke session.
- $_SESSION["form_errors"] = $errors;
- $_SESSION["old_input"] = $oldInput;
- unset($_SESSION["status_validasi"]);
-}
+	$formValues = array_merge($formValues, [
+		"nama" => $nama,
+		"email" => $email,
+		"semester" => $semesterForm,
+		"tanggal" => $tanggal,
+		"jenis_pesan" => $jenisPesan,
+		"prodi" => $prodi,
+		"pesan" => $pesan,
+	]);
 
 	// Mengambil data checkbox.
 	$minatInput = $_POST["minat"] ?? [];
@@ -288,11 +280,57 @@ if ($requestMethod === "POST") {
 			$sqlSimpan = "INSERT INTO tbl_kontak_nim
 				(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
 				VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-		} else {
+		} elseif ($aksiForm === "update") {
+			// Memastikan primary key valid benar-benar menunjuk record yang ada.
+			$sqlCek = "SELECT id FROM tbl_kontak_nim WHERE id = ?";
+			$stmtCek = mysqli_prepare($koneksi, $sqlCek);
+			if ($stmtCek === false) {
+				http_response_code(500);
+				die("Gagal menyiapkan pemeriksaan record: " . mysqli_error($koneksi));
+			}
+
+			if (!mysqli_stmt_bind_param($stmtCek, "i", $idUpdate)) {
+				$errorDatabase = mysqli_stmt_error($stmtCek);
+				mysqli_stmt_close($stmtCek);
+				http_response_code(500);
+				die("Gagal mengikat ID pemeriksaan record: " . $errorDatabase);
+			}
+
+			if (!mysqli_stmt_execute($stmtCek)) {
+				$errorDatabase = mysqli_stmt_error($stmtCek);
+				mysqli_stmt_close($stmtCek);
+				http_response_code(500);
+				die("Gagal memeriksa keberadaan record: " . $errorDatabase);
+			}
+
+			$hasilCek = mysqli_stmt_get_result($stmtCek);
+			if ($hasilCek === false) {
+				$errorDatabase = mysqli_stmt_error($stmtCek);
+				mysqli_stmt_close($stmtCek);
+				http_response_code(500);
+				die("Gagal membaca hasil pemeriksaan record: " . $errorDatabase);
+			}
+
+			$recordAda = mysqli_num_rows($hasilCek) === 1;
+			mysqli_free_result($hasilCek);
+			mysqli_stmt_close($stmtCek);
+
+			if (!$recordAda) {
+				$_SESSION["form_errors"] = ["Data kontak yang akan diperbarui tidak ditemukan."];
+				$_SESSION["old_input"] = $oldInput;
+				$_SESSION["edit_id"] = $idUpdate;
+				unset($_SESSION["status_validasi"]);
+				header("Location: index.php?id=" . $idUpdate . "#contact");
+				exit;
+			}
+
 			$sqlSimpan = "UPDATE tbl_kontak_nim
 				SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?,
 					minat = ?, prodi = ?, pesan = ?
 				WHERE id = ?";
+		} else {
+			http_response_code(400);
+			die("Aksi formulir tidak valid.");
 		}
 
 		$stmt = mysqli_prepare($koneksi, $sqlSimpan);

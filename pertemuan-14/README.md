@@ -39,64 +39,68 @@ P14.
 ## B.1 Pemeriksaan Artefak P13
 
 - Direktori sumber: `pertemuan - 13/`
-- Status aplikasi: [Dapat dijalankan/Tidak dapat dijalankan]
-- Tampilan profil dan navigasi: [Berfungsi/Tidak berfungsi]
-- Fitur READ: [Data berhasil ditampilkan/Tidak berhasil ditampilkan]
-- Formulir edit: [Data record berhasil ditampilkan/Tidak berhasil ditampilkan]
-- Fitur CREATE: [Berhasil/Tidak berhasil]
+- Status aplikasi: Dapat dijalankan
+- Tampilan profil dan navigasi: Berfungsi
+- Fitur READ: Data berhasil ditampilkan
+- Formulir edit: Data record berhasil ditampilkan
+- Fitur CREATE: Tersedia di kode; penyimpanan CREATE belum diuji pada pemeriksaan ini
 
 **Catatan hasil pemeriksaan:**
 
-[Tuliskan hasil pemeriksaan aktual aplikasi P13, termasuk kondisi daftar data, formulir edit, dan
-formulir tambah.]
+Halaman P13 dapat diakses (HTTP 200), profil dan data kontak tampil, serta formulir edit untuk
+record ID 1 memuat data lama. Pengiriman formulir edit P13 masih dicegah oleh
+`onsubmit="return false;"`, sesuai posisi P13 sebelum pengembangan UPDATE II. Kode formulir tambah
+tersedia, tetapi pengiriman CREATE tidak dilakukan agar data basis data tidak berubah.
 
-**Status pemeriksaan:** [Berhasil/Belum berhasil]
+**Status pemeriksaan:** Berhasil untuk akses, READ, dan pemuatan formulir edit; CREATE belum diuji.
 
 **Catatan kendala:**
 
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+Pengiriman perubahan dari formulir edit P13 memang belum diaktifkan; pengaktifan dan proses UPDATE
+merupakan ruang lingkup P14.
 
 ## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
 
 **Lokasi direktori proyek:**
 
-`C: \ laragon \ www\ pwd\ [direktori - proyek] \ pertemuan - 14 \ `
+`C:\laragon\www\pwd\2611500069-PWD-TI1A-2627O\pertemuan-14\`
 
 **Hasil pemeriksaan struktur direktori:**
 
-- `index.php`: [Tersedia/Tidak tersedia]
-- `fungsi.php`: [Tersedia/Tidak tersedia]
-- `koneksi.php`: [Tersedia/Tidak tersedia]
-- `script.js`: [Tersedia /Tidak tersedia]
-- `style.css`: [Tersedia/Tidak tersedia]
-- `README.md`: [Tersedia/Tidak tersedia]
-- `database p13.sql`: [Tersedia/Tidak tersedia]
-- Direktori `img/` dan berkas `foto - profil.jpg`: [Tersedia/Tidak tersedia]
+- `index.php`: Tersedia
+- `fungsi.php`: Tersedia
+- `Koneksi.php`: Tersedia
+- `script.js`: Tersedia
+- `style.css`: Tersedia
+- `README.md`: Tersedia
+- `database p14.sql`: Tersedia
+- Direktori `img/` dan berkas `foto-profil.jpg`: Tersedia
 
 **Hasil pemeriksaan layanan:**
 
-- Apache: [Berjalan/Tidak berjalan]
-- MySQL: [Berjalan/Tidak berjalan]
+- Apache: Berjalan
+- MySQL: Berjalan
 
 **Alamat aplikasi P14:**
 
-`http://localhost/pwd/[direktori - proyek]/pertemuan - 14/`
+`http://localhost/pwd/2611500069-PWD-TI1A-2627O/pertemuan-14/`
 
 **Hasil pengujian aplikasi:**
 
-- Halaman utama: [Dapat diakses/Tidak dapat diakses]
-- Tampilan profil dan navigasi: [Sesuai/Tidak sesuai]
-- Penyajian data kontak: [Data berhasil ditampilkan/Data tidak berhasil ditampilkan]
+- Halaman utama: Dapat diakses (HTTP 200)
+- Tampilan profil dan navigasi: Sesuai; profil teridentifikasi pada halaman
+- Penyajian data kontak: Data berhasil ditampilkan
 
 **Catatan hasil pemeriksaan:**
 
-[Tuliskan hasil pemeriksaan aktual struktur direktori, layanan, dan akses aplikasi.]
+Semua berkas dan direktori yang dicantumkan tersedia. Apache melayani halaman P14 dengan HTTP 200.
+Koneksi PHP ke MySQL berhasil, dan halaman menampilkan record kontak.
 
-**Status pemeriksaan:** [Berhasil/Belum berhasil]
+**Status pemeriksaan:** Berhasil
 
 **Catatan kendala:**
 
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+Tidak ada kendala pada pemeriksaan struktur, layanan, dan akses halaman.
 
 ## B.3 Pemeriksaan Basis Data dan Tabel Kontak
 
@@ -104,26 +108,28 @@ formulir tambah.]
 - Nama tabel: `tbl_kontak_nim`
 - Atribut primary key: `id`
 - Tipe data `id`: `INT`
-- `AUTO_INCREMENT`: [Ya/Tidak]
-- Jumlah record saat pemeriksaan: [Isi jumlah aktual]
-- Record yang tersedia untuk pengujian: [Isi ID aktual]
+- `AUTO_INCREMENT`: Ya
+- Jumlah record saat pemeriksaan: 3
+- Record yang tersedia untuk pengujian: ID 1, 2, dan 4
 
 **Hasil pemeriksaan:**
 
-- Basis data tersedia: [Ya/Tidak]
-- Tabel kontak tersedia: [Ya/Tidak]
-- Struktur atribut sesuai: [Ya/Tidak]
-- Primary key dan `AUTO_INCREMENT` sesuai: [Ya/Tidak]
-- Record kontak tersedia : [Ya/Tidak]
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya
+- Struktur atribut sesuai: Ya, berdasarkan `database p14.sql`
+- Primary key dan `AUTO_INCREMENT` sesuai: Ya, berdasarkan `database p14.sql`
+- Record kontak tersedia: Ya
 
 **Catatan hasil pemeriksaan:**
 
-[Tuliskan hasil pemeriksaan aktual basis data, struktur tabel, dan record yang tersedia.]
+Koneksi ke `db_pwd_nim` berhasil dan tabel `tbl_kontak_nim` dapat dibaca. Pemeriksaan baca-saja
+menghasilkan tiga record dengan ID 1, 2, dan 4. Dump SQL P14 mendefinisikan `id` sebagai `INT`,
+primary key, dan `AUTO_INCREMENT`.
 
-**Status pemeriksaan:** [Berhasil/Belum berhasil]
+**Status pemeriksaan:** Berhasil
 
 **Catatan kendala:**
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+Tidak ada kendala pada pemeriksaan koneksi dan pembacaan record.
 
 ## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data
 
@@ -141,9 +147,14 @@ Materi yang telah dipelajari:
 
 **Hasil pemahaman:**
 
-[Tuliskan ringkasan pemahaman mengenai alur UPDATE P14 dan hubungan setiap tahap pemrosesan.]
+Saat halaman menerima POST, server memeriksa aksi dan primary key untuk permintaan update terlebih
+dahulu. Data teks kemudian diambil dan dinormalisasi dengan `trim()`, sedangkan pilihan minat
+disaring dan dideduplikasi. Semua nilai divalidasi sebelum query dijalankan. Jika validasi lolos,
+data disimpan menggunakan prepared statement; jika gagal, error dan input lama disimpan di session.
+Server kemudian melakukan redirect (PRG), menampilkan flash message atau nilai formulir yang
+dipertahankan, dan perubahan dapat diperiksa kembali melalui READ.
 
-**Status pembelajaran:** [Selesai/Belum selesai]
+**Status pembelajaran:** Selesai
 
 **Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur
 pengembangan P14.
@@ -154,92 +165,100 @@ pengembangan P14.
 - Elemen formulir: `#contactForm`
 - Metode formulir: `POST`
 - Tujuan pengiriman: `index.php`
-- Pencegahan pengiriman pada mode edit: [Ditemukan /Tidak ditemukan]
-- Data lama pada formulir edit: [Ditampilkan/Tidak ditampilkan]
-- Tombol formulir tambah: [Tersedia/Tidak tersedia]
+- Pencegahan pengiriman pada mode edit: Tidak ditemukan
+- Data lama pada formulir edit: Ditampilkan
+- Tombol formulir tambah: Tersedia
 
 **Hasil pemeriksaan aktual:**
 
-[Tuliskan hasil pemeriksaan struktur formulir pada mode tambah dan edit.]
+Formulir `#contactForm` mengirim ke `index.php` dengan metode POST. Pada mode edit, data record
+lama ditampilkan dan tombol Simpan Perubahan tersedia. Pada mode tambah, tombol Kirim tersedia.
+Tidak ada atribut `onsubmit="return false;"` pada formulir P14.
 
-**Status pemeriksaan:** [Selesai/Belum selesai]
+**Status pemeriksaan:** Selesai
 
 ## D.2 Mengaktifkan Pengiriman Formulir Edit
 
 - Berkas: `index.php`
 - Lokasi perubahan: Elemen pembuka `#contactForm`
 - Metode pengiriman: `POST`
-- Atribut `onsubmit="return false;"`: [Sudah dihapus/Belum dihapus]
+- Atribut `onsubmit="return false;"`: Sudah dihapus
 
 **Hasil pemeriksaan aktual:**
 
-[Tuliskan hasil pemeriksaan kode setelah atribut pencegah pengiriman dihapus.]
+Elemen pembuka `#contactForm` menggunakan `action="index.php"` dan `method="post"`, tanpa atribut
+`onsubmit="return false;"`. Pengiriman POST dapat diproses oleh blok POST di sisi server.
 
-**Status:** [Selesai/Belum selesai]
+**Status:** Selesai
 
-**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan
-pada tahap berikutnya.
+**Catatan:** Pengiriman formulir telah aktif; input tersembunyi aksi dan primary key juga telah
+ditambahkan pada formulir sesuai mode.
 
 ## D.3 Menambahkan Aksi Formulir dan Primary Key
 
 - Berkas: `index.php`
 - Lokasi penambahan: Setelah elemen pembuka `<form>` dan sebelum `form - feedback`.
-- Input tersembunyi `aksi`: [Sudah ditambahkan/Belum ditambahkan]
-- Input tersembunyi `id` pada mode edit: [Sudah ditambahkan/Belum ditambahkan]
+- Input tersembunyi `aksi`: Sudah ditambahkan
+- Input tersembunyi `id` pada mode edit: Sudah ditambahkan
 
 **Hasil pemeriksaan formulir edit:**
 
-- Nilai `aksi`: [update/Tidak sesuai]
-- Nilai `id`: [Isi ID record yang diperiksa]
+- Nilai `aksi`: `update`
+- Nilai `id`: `1` (record uji yang diperiksa)
 
 **Hasil pemeriksaan formulir tambah:**
 
-- Nilai `aksi`: [tambah/Tidak sesuai]
+- Nilai `aksi`: `tambah`
 
-**Status:** [Selesai/Belum selesai]
+**Status:** Selesai
 
 **Catatan kendala:**
 
-[ Tuliskan kendala yang ditemukan atau "Tidak ada".]
+Tidak ada kendala pada pemeriksaan nilai hidden input untuk mode tambah dan edit.
 
 ## D.4 Pemisahan Tombol Formulir Tambah dan Edit
 
 **Hasil pemeriksaan formulir tambah:**
 
-- Tombol Kirim: [Ditampilkan/Tidak ditampilkan]
-- Tombol Batal: [Ditampilkan/Tidak ditampilkan]
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
 
 **Hasil pemeriksaan formulir edit:**
 
-- Tombol Simpan Perubahan: [Ditampilkan/Tidak ditampilkan]
-- Tautan Batal: [Ditampilkan/Tidak ditampilkan]
-- Tujuan tautan Batal: [Sesuai/Tidak sesuai]
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+- Tujuan tautan Batal: Sesuai (`index.php#contact`)
 
 **Hasil pemeriksaan record tidak ditemukan:**
 
-- Tombol pengiriman formulir: [Tidak ditampilkan/Masih ditampilkan]
+- Tombol pengiriman formulir: Masih ditampilkan sebagai tombol Kirim
 
 **Catatan hasil pengujian:**
 
-[Tuliskan hasil aktual pemeriksaan mode tambah dan edit.]
+GET P14 tanpa ID menampilkan tombol Kirim dan Batal. GET dengan `id=1` memuat data record, tombol
+Simpan Perubahan, dan tautan Batal yang kembali ke `index.php#contact`. GET dengan ID yang tidak
+ditemukan menampilkan pesan bahwa data tidak ditemukan, tetapi formulir kembali ke mode tambah dan
+tombol Kirim masih muncul.
 
-**Status:** [Selesai/Belum selesai]
+**Status:** Selesai
 
 **Catatan kendala:**
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+Pada ID edit yang tidak ditemukan, formulir tambah masih ditampilkan. Jangan mengirim formulir pada
+kondisi tersebut jika tidak bermaksud membuat record baru.
 
 ## E.1 Pemeriksaan Metode Permintaan
 
 - Berkas: `index.php`
 - Pemeriksaan: `$_SERVER["REQUEST_METHOD"] === "POST"`
-- Kondisi pemeriksaan: [Tetap tersedia/Tidak tersedia]
+- Kondisi pemeriksaan: Tetap tersedia
 - Posisi pemeriksaan: Sebelum pemrosesan data formulir.
 
 **Hasil pemeriksaan aktual:**
 
-[Tuliskan hasil pemeriksaan kode.]
+Pemeriksaan `$_SERVER["REQUEST_METHOD"] === "POST"` berada sebelum pengambilan dan pemrosesan
+field formulir. Metode selain POST tidak memasuki blok pemrosesan formulir.
 
-**Status:** [Selesai/Belum selesai]
+**Status:** Selesai
 
 ## E.2 Pemeriksaan Aksi Formulir
 
@@ -251,14 +270,15 @@ pada tahap berikutnya.
 
 **Hasil pemeriksaan aktual:**
 
-[Tuliskan hasil pemeriksaan penempatan kode dan kesesuaian nilai aksi dengan hidden input
-formulir.]
+Nilai `aksi` diambil dari POST dan dibatasi ke `tambah` atau `update` sebelum pemrosesan formulir.
+Nilai tersebut sesuai dengan hidden input yang dikirim oleh mode tambah dan edit. Aksi lain
+disimpan sebagai error pada session, lalu diarahkan kembali dan dihentikan dengan `exit`.
 
-**Status:** [Selesai/Belum selesai]
+**Status:** Selesai
 
 **Catatan kendala:**
 
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+Tidak ada kendala pada pemeriksaan kode aksi formulir.
 
 ## E.3 Validasi Primary Key
 
@@ -272,29 +292,34 @@ formulir.]
 
 **Hasil pemeriksaan aktual:**
 
-[Tuliskan hasil pemeriksaan kode dan posisi validasi primary key.]
+Untuk aksi `update`, nilai `id` dibaca dari `$_POST["id"]`, dirapikan dengan `trim()`, lalu
+divalidasi menggunakan `FILTER_VALIDATE_INT` dengan batas minimum 1. Pemeriksaan ini dilakukan
+sebelum query pencarian record dan UPDATE. ID tidak valid disimpan sebagai pesan error pada session,
+kemudian di-redirect dan pemrosesan dihentikan.
 
-**Status:** [Selesai/Belum selesai]
+**Status:** Selesai
 
 ## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
 
 **Hasil pemeriksaan kode:**
 
-- Aksi formulir tidak valid: [Ditangani/Belum ditangani]
-- Primary key tidak valid: [Ditangani/Belum ditangani]
-- Pesan kesalahan disimpan melalui session: [Ya/Tidak]
-- Redirect dilakukan: [Ya/Tidak]
-- Pemrosesan dihentikan menggunakan `exit`: [Ya/Tidak]
-- Urutan pemeriksaan: [Sesuai/Belum sesuai]
+- Aksi formulir tidak valid: Ditangani
+- Primary key tidak valid: Ditangani
+- Pesan kesalahan disimpan melalui session: Ya
+- Redirect dilakukan: Ya
+- Pemrosesan dihentikan menggunakan `exit`: Ya
+- Urutan pemeriksaan: Sesuai
 
 **Catatan hasil pemeriksaan:**
 
-[Tuliskan hasil pemeriksaan aktual terhadap struktur blok POST.]
+Aksi diperiksa sebelum nilai formulir diproses. Untuk aksi update, ID divalidasi sebelum pencarian
+record; keberadaan record juga diperiksa sebelum validasi data dan query simpan. Aksi atau ID yang
+tidak valid memakai pesan session, redirect, dan `exit`.
 
-**Status:** [Selesai/Belum selesai]
+**Status:** Selesai
 
 **Catatan kendala:**
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+Tidak ada kendala pada urutan penanganan aksi dan ID tidak valid.
 
 ## F.1 Pengambilan Data Masukan Formulir
 
@@ -328,13 +353,15 @@ Tidak ada kendala pada pemeriksaan kode pengambilan data.
 
 **Hasil pemeriksaan aktual:**
 
-[Tuliskan hasil pemeriksaan kode normalisasi data.]
+Nilai teks di-`trim()` setelah diperiksa sebagai string. Checkbox hanya menerima nilai `HTML` dan
+`CSS`; nilai ganda dibuang menggunakan `array_unique()`, lalu indeksnya dirapikan dengan
+`array_values()`.
 
-**Status:** [Selesai/Belum selesai]
+**Status:** Selesai
 
 **Catatan kendala:**
 
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+Tidak ada kendala pada normalisasi yang diperiksa.
 
 ## F.3 Validasi Data Masukan
 
@@ -343,20 +370,21 @@ pesan, minat, program studi, dan pesan.
 
 **Hasil pemeriksaan aktual:**
 
-- Nama: [Sesuai/Belum sesuai]
-- Email: [Sesuai/Belum sesuai]
-- Semester: [Sesuai/Belum sesuai]
-- Tanggal: [Sesuai/Belum sesuai]
-- Jenis pesan: [Sesuai/Belum sesuai]
-- Minat: [Sesuai/Belum sesuai]
-- Program studi: [Sesuai/Belum sesuai]
-- Pesan: [Sesuai/Belum sesuai]
+- Nama: Sesuai - panjang 3 sampai 50 karakter
+- Email: Sesuai - `FILTER_VALIDATE_EMAIL`
+- Semester: Sesuai - bilangan bulat 1 sampai 14
+- Tanggal: Sesuai - pola `YYYY-MM-DD` dan `checkdate()`
+- Jenis pesan: Sesuai - hanya `pertanyaan` atau `saran`
+- Minat: Sesuai - minimal satu pilihan valid (`HTML` atau `CSS`)
+- Program studi: Sesuai - hanya `SI` atau `TI`
+- Pesan: Sesuai - wajib diisi dan maksimal 300 karakter
 
-**Status:** [Selesai/Belum selesai]
+**Status:** Selesai berdasarkan pemeriksaan kode
 
 **Catatan kendala:**
 
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+Validasi diperiksa dari implementasi sisi peladen; pengujian submit dengan seluruh variasi input
+tidak dijalankan pada pemeriksaan ini.
 
 ## F.4 Penyusunan Nilai Masukan
 
@@ -365,10 +393,32 @@ pesan, minat, program studi, dan pesan.
 - Data yang disimpan: nama, email, semester, tanggal, jenis pesan, minat, program studi, dan pesan.
 
 **Hasil pemeriksaan aktual:**
-[Tuliskan hasil pemeriksaan kelengkapan elemen larik `$oldInput`.]
 
-**Status:** [Selesai/Belum selesai]
+Setelah data teks diambil dan checkbox dinormalisasi, `$oldInput` diisi dari `$formValues`. Larik
+tersebut memiliki delapan kunci: `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`,
+`prodi`, dan `pesan`. Isinya disimpan ke session ketika validasi atau penyimpanan gagal untuk
+ditampilkan kembali.
+
+**Status:** Selesai
 
 **Catatan kendala:**
 
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## F.5 Penanganan Kesalahan Validasi
+
+- Pemeriksaan kesalahan: `count($errors) > 0`
+- Session pesan kesalahan: `$_SESSION["form_errors"]`
+- Session nilai masukan: `$_SESSION["old_input"]`
+- Penghapusan pesan keberhasilan sebelumnya: `unset($_SESSION["status_validasi"])`
+- Proses penyimpanan hanya dilanjutkan jika tidak terdapat kesalahan.
+
+**Hasil pemeriksaan aktual:**
+
+[Tuliskan hasil pemeriksaan struktur percabangan dan penyimpanan data ke session.]
+
+**Status:** [Selesai/Belum selesai]
+
+**Catatan kendala:**
+Assignment input lama dilakukan setelah `$minatValid` dibuat, sehingga seluruh delapan nilai
+termasuk checkbox sudah tersedia.

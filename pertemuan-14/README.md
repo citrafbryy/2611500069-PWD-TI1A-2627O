@@ -212,6 +212,7 @@ ditambahkan pada formulir sesuai mode.
 
 **Status:** Selesai
 
+
 **Catatan kendala:**
 
 Tidak ada kendala pada pemeriksaan nilai hidden input untuk mode tambah dan edit.
@@ -467,3 +468,52 @@ melalui `mysqli_prepare($koneksi, $sqlUpdate)`. Binding UPDATE mengirim delapan 
 key sebagai parameter kesembilan, sesuai struktur tabel.
 
 **Status:** Selesai
+
+## G.3 Persiapan Kueri UPDATE
+
+- Fungsi: `mysqli_prepare()`
+- Koneksi: `$koneksi`
+- Kueri: `$sqlUpdate`
+- Variabel statement: `$stmtUpdate`
+
+**Hasil pemeriksaan aktual:**
+
+Setelah record terkonfirmasi ada dan kueri `$sqlUpdate` dibentuk, `mysqli_prepare($koneksi,
+$sqlUpdate)` dijalankan dan hasilnya disimpan ke `$stmtUpdate`. Statement yang berhasil disiapkan
+digunakan pada alur execute; jika gagal, penanganan penyimpanan melaporkan error.
+
+**Status:** Selesai
+
+## G.4 Pengikatan Parameter UPDATE
+
+- Fungsi: `mysqli_stmt_bind_param()`
+- Statement: `$stmtUpdate`
+- String tipe: `ssisssssi`
+- Jumlah parameter: 9
+- Primary key: `$idUpdate`
+
+**Hasil pemeriksaan aktual:**
+
+Kueri UPDATE memiliki sembilan placeholder: delapan untuk kolom yang diperbarui dan satu untuk
+`WHERE id = ?`. `mysqli_stmt_bind_param()` menggunakan tipe `ssisssssi` dan mengikat variabel
+secara berurutan: `$nama`, `$email`, `$semesterValid`, `$tanggal`, `$jenisPesan`, `$minat`,
+`$prodi`, `$pesan`, dan `$idUpdate`. Hasil bind diperiksa; kegagalan dicatat untuk penanganan error.
+
+**Status:** Selesai
+
+## G.5 Eksekusi Kueri UPDATE
+
+- Fungsi: `mysqli_stmt_execute()`
+- Statement: `$stmtUpdate`
+- Pesan berhasil: Disimpan ke `$_SESSION["status_validasi"]`
+- Penanganan gagal: Pesan error dan `$oldInput` disimpan ke session
+- Penutupan statement: `mysqli_stmt_close($stmtUpdate)`
+
+**Hasil pemeriksaan aktual:**
+
+Jika `$stmtUpdate` berhasil disiapkan dan parameter berhasil diikat, kueri dijalankan satu kali.
+Keberhasilan menyimpan pesan status dan menghapus error/input lama; kegagalan menyimpan pesan error
+dan nilai formulir lama. Statement ditutup setelah proses execute.
+
+**Status:** Selesai berdasarkan pemeriksaan kode. UPDATE berhasil tidak dijalankan saat verifikasi
+agar record database tidak berubah.

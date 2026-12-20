@@ -272,6 +272,7 @@ if ($requestMethod === "POST") {
 		unset($_SESSION["status_validasi"]);
 	} else {
 		unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+		$errorDatabase = null;
 
 		if ($aksiForm === "tambah") {
 			// Menggabungkan pilihan minat sebelum disimpan.
@@ -329,21 +330,53 @@ if ($requestMethod === "POST") {
 						minat = ?, prodi = ?, pesan = ?
 					WHERE id = ?";
 				$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
+				if ($stmtUpdate) {
+					if (!mysqli_stmt_bind_param(
+						$stmtUpdate,
+						"ssisssssi",
+						$nama,
+						$email,
+						$semesterValid,
+						$tanggal,
+						$jenisPesan,
+						$minat,
+						$prodi,
+						$pesan,
+						$idUpdate
+					)) {
+						$errorDatabase = "Gagal mengikat parameter kueri UPDATE: " . mysqli_stmt_error($stmtUpdate);
+					}
+				}
 			}
 		} else {
 			http_response_code(400);
 			die("Aksi formulir tidak valid.");
 		}
 
-		$stmt = $aksiForm === "update"
-			? $stmtUpdate
-			: mysqli_prepare($koneksi, $sqlSimpan);
-		$errorDatabase = null;
-
-		if ($stmt === false) {
-			$errorDatabase = "Gagal menyiapkan kueri penyimpanan: " . mysqli_error($koneksi);
-		} elseif ($aksiForm === "tambah") {
-			if (!mysqli_stmt_bind_param(
+		if ($aksiForm === "update") {
+			if ($stmtUpdate) {
+				if ($errorDatabase === null) {
+					if (mysqli_stmt_execute($stmtUpdate)) {
+						$_SESSION["status_validasi"] = "Perubahan data berhasil disimpan.";
+						$_SESSION["form_data"] = $formValues;
+						unset($_SESSION["form_errors"], $_SESSION["old_input"], $_SESSION["edit_id"]);
+					} else {
+						$errorDatabase = mysqli_stmt_error($stmtUpdate);
+						$_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
+						$_SESSION["old_input"] = $oldInput;
+						$_SESSION["edit_id"] = $idUpdate;
+						unset($_SESSION["status_validasi"]);
+					}
+				}
+				mysqli_stmt_close($stmtUpdate);
+			} else {
+				$errorDatabase = "Gagal menyiapkan kueri UPDATE: " . mysqli_error($koneksi);
+			}
+		} else {
+			$stmt = mysqli_prepare($koneksi, $sqlSimpan);
+			if ($stmt === false) {
+				$errorDatabase = "Gagal menyiapkan kueri INSERT: " . mysqli_error($koneksi);
+			} elseif (!mysqli_stmt_bind_param(
 				$stmt,
 				"ssisssss",
 				$nama,
@@ -357,42 +390,30 @@ if ($requestMethod === "POST") {
 			)) {
 				$errorDatabase = "Gagal mengikat parameter kueri INSERT: " . mysqli_stmt_error($stmt);
 			}
-		} elseif (!mysqli_stmt_bind_param(
-			$stmt,
-			"ssisssssi",
-			$nama,
-			$email,
-			$semesterValid,
-			$tanggal,
-			$jenisPesan,
-			$minat,
-			$prodi,
-			$pesan,
-			$idUpdate
-		)) {
-			$errorDatabase = "Gagal mengikat parameter kueri UPDATE: " . mysqli_stmt_error($stmt);
-		}
 
-		if ($stmt !== false && $errorDatabase === null && !mysqli_stmt_execute($stmt)) {
-			$errorDatabase = "Gagal menyimpan data kontak: " . mysqli_stmt_error($stmt);
-		}
+			if ($stmt !== false && $errorDatabase === null && !mysqli_stmt_execute($stmt)) {
+				$errorDatabase = "Gagal menyimpan data kontak: " . mysqli_stmt_error($stmt);
+			}
 
-		if ($stmt !== false) {
-			mysqli_stmt_close($stmt);
+			if ($stmt !== false) {
+				mysqli_stmt_close($stmt);
+			}
 		}
 
 		if ($errorDatabase !== null) {
 			error_log($errorDatabase);
-			$_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
+			if ($aksiForm === "update") {
+				$_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
+			} else {
+				$_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
+			}
 			$_SESSION["old_input"] = $oldInput;
 			if ($aksiForm === "update") {
 				$_SESSION["edit_id"] = $idUpdate;
 			}
 			unset($_SESSION["status_validasi"]);
-		} else {
-			$_SESSION["status_validasi"] = $aksiForm === "tambah"
-				? "Data berhasil disimpan ke database."
-				: "Data kontak berhasil diperbarui.";
+		} elseif ($aksiForm === "tambah") {
+			$_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
 			$_SESSION["form_data"] = $formValues;
 			unset($_SESSION["form_errors"], $_SESSION["old_input"], $_SESSION["edit_id"]);
 		}

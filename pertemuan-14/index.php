@@ -397,11 +397,12 @@ if ($requestMethod === "POST") {
 		}
 	}
 
-	$redirectUrl = "index.php";
-	if (isset($_SESSION["form_errors"]) && $aksiForm === "update") {
-		$redirectUrl .= "?id=" . $idUpdate;
-	}
-	header("Location: " . $redirectUrl . "#contact");
+	// P14: PRG; pertahankan konteks edit jika proses UPDATE gagal.
+	$updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);
+	$tujuan = $updateGagal
+		? "index.php?id=" . $idUpdate . "#contact"
+		: "index.php#contact";
+	header("Location: " . $tujuan);
 	exit;
 }
 

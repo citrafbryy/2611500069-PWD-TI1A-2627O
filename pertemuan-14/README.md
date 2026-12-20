@@ -525,3 +525,45 @@ Ketika gagal, pesan error dan `$oldInput` disimpan ke session. Statement ditutup
 execute. UPDATE yang valid tidak dijalankan saat pemeriksaan agar data database tidak berubah.
 
 **Status:** Selesai berdasarkan pemeriksaan kode
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE
+
+**Hasil pemeriksaan kode:**
+
+- Record tidak ditemukan atau tidak dapat diperiksa: [Ditangani/Belum ditangani]
+- Kueri UPDATE gagal disiapkan: [Ditangani/Belum ditangani]
+- Eksekusi UPDATE gagal: [Ditangani/Belum ditangani]
+- Eksekusi UPDATE berhasil: [Ditangani/Belum ditangani]
+- Nilai masukan dipertahankan ketika gagal: [Ya/Tidak]
+- Statement ditutup: [Ya/Tidak]
+- Kode CREATE P13 tetap dipertahankan: [Ya/Tidak]
+
+**Catatan hasil pemeriksaan:**
+
+Semua kondisi di atas ditangani pada cabang UPDATE dan CREATE. Jika UPDATE gagal, error dan nilai
+masukan disimpan ke session; jika berhasil, pesan keberhasilan disimpan. Statement ditutup setelah
+eksekusi atau bind selesai. Cabang INSERT CREATE tetap dipertahankan. Pemeriksaan dilakukan dari
+kode; UPDATE sukses tidak dijalankan agar data tidak berubah.
+
+**Status:** Selesai berdasarkan pemeriksaan kode
+
+**Catatan kendala:**
+
+Tidak ada kendala yang ditemukan pada struktur kode.
+
+## H.1 Memahami Pola PRG
+
+- Metode pengiriman formulir: POST
+- Metode setelah redirect: GET
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+- Penyimpanan pesan sementara: Session
+
+**Hasil pemeriksaan aktual:**
+
+Formulir dikirim menggunakan POST. Setelah validasi dan proses simpan, `header()` mengarahkan
+browser ke GET `index.php#contact`. Jika UPDATE gagal dan error tersimpan pada session, URL tujuan
+memuat `?id=<idUpdate>` agar konteks edit dipertahankan. `exit` menghentikan pemrosesan POST.
+Uji POST tidak valid menampilkan kembali pesan dan input setelah redirect.
+
+**Status:** Selesai berdasarkan pemeriksaan kode dan uji POST tidak valid

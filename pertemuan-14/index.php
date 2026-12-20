@@ -188,15 +188,16 @@ if ($requestMethod === "POST") {
 	$prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
 	$pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
 
-	$formValues = array_merge($formValues, [
-		"nama" => $nama,
-		"email" => $email,
-		"semester" => $semesterForm,
-		"tanggal" => $tanggal,
-		"jenis_pesan" => $jenisPesan,
-		"prodi" => $prodi,
-		"pesan" => $pesan,
-	]);
+	// Menyimpan input untuk ditampilkan kembali jika validasi gagal.
+  $oldInput = [
+   "nama" => $nama,
+   "email" => $email,
+   "semester" => $semesterForm,
+   "tanggal" => $tanggal,
+   "jenis_pesan" => $jenisPesan,
+   "minat" => $minatValid,
+   "prodi" => $prodi,
+ ];
 
 	// Mengambil data checkbox.
 	$minatInput = $_POST["minat"] ?? [];
@@ -213,56 +214,54 @@ if ($requestMethod === "POST") {
 	$formValues["minat"] = $minatValid;
 	$oldInput = $formValues;
 
+	// Validasi nama.
+	if (strlen($nama) < 3 || strlen($nama) > 50) {
+		$errors[] = "Nama harus diisi 3 sampai 50 karakter.";
+	}
+
+	// Validasi email.
+	if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+		$errors[] = "Alamat email tidak valid.";
+	}
+
+	// Validasi semester.
+	$semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT);
+	if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) {
+		$errors[] = "Semester harus berupa angka 1 sampai 14.";
+	}
+
+	// Validasi tanggal.
+	$tanggalValid = false;
+	if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
+		$bagianTanggal = explode("-", $tanggal);
+		$tanggalValid = checkdate(
+			(int) $bagianTanggal[1],
+			(int) $bagianTanggal[2],
+			(int) $bagianTanggal[0]
+		);
+	}
+	if (!$tanggalValid) {
+		$errors[] = "Tanggal kunjungan tidak valid.";
+	}
+
+	// Validasi jenis pesan.
+	if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
+		$errors[] = "Jenis pesan tidak valid.";
+	}
+
 	// Validasi topik yang diminati.
 	if (count($minatValid) === 0) {
 		$errors[] = "Pilih minimal satu topik yang diminati.";
 	}
 
-	// Validasi nama.
-	if (strlen($nama) < 3 || strlen($nama) > 50) {
-		$errors[] = "Nama harus berupa 3-50 karakter.";
+	// Validasi program studi.
+	if (!in_array($prodi, ["SI", "TI"], true)) {
+		$errors[] = "Program studi tidak valid.";
 	}
 
-	// Validasi email.
-  if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $errors[] = "Alamat email tidak valid.";
-  }
-
-  // Validasi semester.
-$semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT);
-
-if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) {
-  $errors[] = "Semester harus berupa angka 1 sampai 14.";
-}
-
-	// Validasi tanggal.
-$tanggalValid = false;
-
-if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
-   $bagianTanggal = explode("-", $tanggal);
-
-$tanggalValid = checkdate(
-  (int) $bagianTanggal[1],
-  (int) $bagianTanggal[2],
-  (int) $bagianTanggal[0]
- );
-}
-
-if (!$tanggalValid) {
-  $errors[] = "Tanggal kunjungan tidak valid.";
-}
-
-	// Validasi jenis pesan.
-if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
-   $errors[] = "Jenis pesan tidak valid.";
-}
-
-	if (!in_array($formValues["prodi"], ["SI", "TI"], true)) {
-		$errors[] = "Pilih program studi.";
-	}
-
-	if ($formValues["pesan"] === "" || strlen($formValues["pesan"]) > 300) {
-		$errors[] = "Pesan wajib diisi dan maksimal 300 karakter.";
+	// Validasi isi pesan.
+	if ($pesan === "" || strlen($pesan) > 300) {
+		$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 	}
 
 	if ($errors !== []) {

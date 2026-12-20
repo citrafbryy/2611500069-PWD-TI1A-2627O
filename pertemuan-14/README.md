@@ -318,3 +318,20 @@ menggunakan `array_values(array_unique($minatValid))`.
 **Catatan kendala:**
 
 Tidak ada kendala pada pemeriksaan kode pengambilan data.
+
+## F.2 Normalisasi Data Masukan
+
+- Normalisasi teks: `trim()`
+- Pembatasan checkbox: `in_array()` dengan nilai `HTML` dan `CSS`
+- Penghapusan duplikasi: `array_unique()`
+- Penyusunan ulang indeks: `array_values()`
+
+**Hasil pemeriksaan aktual:**
+
+[Tuliskan hasil pemeriksaan kode normalisasi data.]
+
+**Status:** [Selesai/Belum selesai]
+
+**Catatan kendala:**
+
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]

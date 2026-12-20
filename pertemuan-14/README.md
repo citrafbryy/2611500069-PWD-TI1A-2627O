@@ -301,17 +301,20 @@ formulir.]
 - Berkas: `index.php`
 - Sumber data: `$_POST`
 - Data teks: nama, email, semester, tanggal, jenis pesan, program studi, dan pesan.
+- Normalisasi data teks: setiap nilai teks diproses dengan `trim()`.
 - Data checkbox: `minat`
 - Pemeriksaan tipe data: `is_string()` dan `is_array()`
 - Pembatasan pilihan checkbox: `HTML` dan `CSS`
-- Penghapusan pilihan ganda: `array_unique()`
+- Penghapusan pilihan ganda dan perapian indeks: `array_values(array_unique($minatValid))`
 
 **Hasil pemeriksaan aktual:**
 
-[Tuliskan hasil pemeriksaan kode pengambilan data formulir.]
+Data teks dari `$_POST` diperiksa menggunakan `is_string()` dan dirapikan dengan `trim()`. Nilai checkbox
+disaring agar hanya menerima `HTML` dan `CSS`; pilihan ganda dihapus, lalu indeks array dirapikan
+menggunakan `array_values(array_unique($minatValid))`.
 
-**Status:** [Selesai/Belum selesai]
+**Status:** Selesai
 
 **Catatan kendala:**
 
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+Tidak ada kendala pada pemeriksaan kode pengambilan data.

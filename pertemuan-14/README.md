@@ -530,13 +530,13 @@ execute. UPDATE yang valid tidak dijalankan saat pemeriksaan agar data database 
 
 **Hasil pemeriksaan kode:**
 
-- Record tidak ditemukan atau tidak dapat diperiksa: [Ditangani/Belum ditangani]
-- Kueri UPDATE gagal disiapkan: [Ditangani/Belum ditangani]
-- Eksekusi UPDATE gagal: [Ditangani/Belum ditangani]
-- Eksekusi UPDATE berhasil: [Ditangani/Belum ditangani]
-- Nilai masukan dipertahankan ketika gagal: [Ya/Tidak]
-- Statement ditutup: [Ya/Tidak]
-- Kode CREATE P13 tetap dipertahankan: [Ya/Tidak]
+- Record tidak ditemukan atau tidak dapat diperiksa: Ditangani
+- Kueri UPDATE gagal disiapkan: Ditangani
+- Eksekusi UPDATE gagal: Ditangani
+- Eksekusi UPDATE berhasil: Ditangani
+- Nilai masukan dipertahankan ketika gagal: Ya
+- Statement ditutup: Ya
+- Kode CREATE P13 tetap dipertahankan: Ya
 
 **Catatan hasil pemeriksaan:**
 
@@ -564,6 +564,29 @@ Tidak ada kendala yang ditemukan pada struktur kode.
 Formulir dikirim menggunakan POST. Setelah validasi dan proses simpan, `header()` mengarahkan
 browser ke GET `index.php#contact`. Jika UPDATE gagal dan error tersimpan pada session, URL tujuan
 memuat `?id=<idUpdate>` agar konteks edit dipertahankan. `exit` menghentikan pemrosesan POST.
-Uji POST tidak valid menampilkan kembali pesan dan input setelah redirect.
+Uji POST tidak valid menampilkan kembali pesan dan input. Uji update untuk ID valid yang tidak
+ditemukan kembali ke URL dengan `?id=999999`, menampilkan pesan error, dan mempertahankan input.
 
 **Status:** Selesai berdasarkan pemeriksaan kode dan uji POST tidak valid
+
+## H.2 Penentuan Tujuan Redirect
+
+- Variabel pemeriksaan: `$updateGagal`
+- Kondisi: Aksi `update` dan terdapat pesan kesalahan.
+- Tujuan ketika UPDATE gagal: `index.php?id={id}#contact`
+- Tujuan ketika UPDATE berhasil: `index.php#contact`
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+
+**Hasil pemeriksaan aktual:**
+
+`$updateGagal` bernilai benar jika aksi adalah `update` dan `$_SESSION["form_errors"]` berisi pesan.
+Dalam kondisi itu, tujuan redirect menyertakan `$idUpdate`; untuk UPDATE berhasil atau aksi tambah,
+tujuannya `index.php#contact`. Setelah `header()` dipanggil, `exit` menghentikan request.
+
+**Status:** Selesai. Uji record tidak ditemukan dengan ID valid mengonfirmasi query string ID tetap
+ada setelah redirect.
+
+**Catatan kendala:**
+
+Tidak ada kendala pada redirect untuk UPDATE gagal dengan primary key valid.

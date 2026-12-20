@@ -173,11 +173,6 @@ if ($editIdInput !== null && $editIdInput !== "") {
 // P12/P14: Memproses formulir tambah dan edit.
 if ($requestMethod === "POST") {
 	$errors = [];
-	if ($aksiForm === "update" && ($editRecord === null || $editId !== $idUpdate)) {
-		$_SESSION["form_errors"] = ["Data kontak yang akan diperbarui tidak ditemukan."];
-		header("Location: index.php#contact");
-		exit;
-	}
 
 	// Mengambil data teks dari formulir tambah maupun edit.
 	$nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";

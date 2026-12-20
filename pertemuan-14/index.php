@@ -63,6 +63,8 @@ if ($requestMethod === "POST") {
 		);
 		if ($idUpdate === false) {
 			$_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
+			$_SESSION["old_input"] = [];
+			$_SESSION["blokir_form"] = true;
 			header("Location: index.php#contact");
 			exit;
 		}

@@ -707,3 +707,34 @@ Tidak ada kendala pada jalur penyimpanan dan pengambilan input lama yang diperik
   **Status pemeriksaan:** [Sesuai/Belum sesuai]
   **Catatan kendala:**
   [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## I.4 Pengujian Pemertahanan Nilai Formulir
+
+**Data record yang diuji:**
+
+- ID record: [Isi ID record]
+- Nama: [Isi nama record]
+
+**Hasil pengujian:**
+
+| Elemen formulir      | Hasil tampilan        |
+| -------------------- | --------------------- |
+| Nama                 | [Sesuai/Tidak sesuai] |
+| Email                | [Sesuai/Tidak sesuai] |
+| Semester             | [Sesuai/Tidak sesuai] |
+| Tanggal              | [Sesuai/Tidak sesuai] |
+| Radio jenis pesan    | [Sesuai/Tidak sesuai] |
+| Checkbox minat       | [Sesuai/Tidak sesuai] |
+| Select program studi | [Sesuai/Tidak sesuai] |
+| Pesan                | [Sesuai/Tidak sesuai] |
+
+**Catatan hasil pengujian:**
+
+[Tuliskan hasil aktual. Jelaskan apakah nilai masukan yang dikirim sebelum validasi gagal berhasil
+ditampilkan kembali.]
+
+**Status pengujian:** [Berhasil/Belum berhasil]
+
+**Catatan kendala:**
+
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]

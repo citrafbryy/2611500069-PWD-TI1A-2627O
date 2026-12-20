@@ -199,6 +199,13 @@ if ($requestMethod === "POST") {
    "prodi" => $prodi,
  ];
 
+ if (count($errors) > 0) {
+ // Menyimpan pesan kesalahan dan input lama ke session.
+ $_SESSION["form_errors"] = $errors;
+ $_SESSION["old_input"] = $oldInput;
+ unset($_SESSION["status_validasi"]);
+}
+
 	// Mengambil data checkbox.
 	$minatInput = $_POST["minat"] ?? [];
 	$minatValid = [];

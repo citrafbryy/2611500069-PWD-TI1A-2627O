@@ -615,6 +615,7 @@ mysqli_free_result($hasilRead);
 				</p>
 			<?php endif; ?>
 
+			<?php if (!$blokirForm): ?>
 			<form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
 				<?= !$modeEdit ? 'data-validation="contact"' : '' ?>
 				action="index.php" method="post" novalidate>
@@ -688,6 +689,7 @@ mysqli_free_result($hasilRead);
 				<?php endif; ?>
 				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 			</form>
+			<?php endif; ?>
 
 			<?php if ($pesanEditId !== ""): ?>
 				<p class="form-feedback-error"><?= bersihkan($pesanEditId); ?></p>

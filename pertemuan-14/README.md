@@ -666,19 +666,44 @@ Tidak ada kendala pada jalur penyimpanan dan pengambilan input lama yang diperik
 
 **Hasil pemeriksaan kode:**
 
-- Pengambilan `$oldInput`: Sesuai
-- Deklarasi `$hasOldInput`: Sesuai
-- Penghapusan `$_SESSION["old_input"]`: Sesuai
-- Urutan penempatan kode: Sesuai
+- Pengambilan `$oldInput`: [Sesuai/Belum sesuai]
+- Deklarasi `$hasOldInput`: [Sesuai/Belum sesuai]
+- Penghapusan `$_SESSION["old_input"]`: [Sesuai/Belum sesuai]
+- Urutan penempatan kode: [Sesuai/Belum sesuai]
 
 **Catatan hasil pemeriksaan:**
 
-`$oldInput` dibaca dari session, lalu `$hasOldInput` memeriksa keberadaan `$_SESSION["old_input"]`.
-Setelah itu, nilai session dihapus menggunakan `unset($_SESSION["old_input"])` sebelum `$oldInput`
-dinormalisasi dan digunakan untuk mengisi formulir.
+[Tuliskan hasil pemeriksaan aktual.]
 
-**Status pemeriksaan:** Sesuai
+**Status pemeriksaan:** [Sesuai/Belum sesuai]
 
 **Catatan kendala:**
+[Tuliskan kendala yang ditemukan
 
-Tidak ada kendala pada urutan pengambilan dan penghapusan nilai masukan.
+## I.3 Penentuan Sumber Nilai Formulir
+
+**Hasil pemeriksaan kode:**
+
+- `$nilaiForm` menggunakan `$dataEdit` ketika record ditemukan dan tidak terdapat old input:
+  [Sesuai/Belum sesuai]
+- `$nilaiForm` menggunakan `$oldInput` ketika old input tersedia: [Sesuai/Belum sesuai]
+- `$minatForm` menggunakan sumber nilai yang sesuai: [Sesuai/Belum sesuai]
+  **Catatan hasil pemeriksaan:**
+  [Tuliskan hasil pemeriksaan aktual terhadap penentuan sumber nilai formulir.]
+  **Status pemeriksaan:** [Sesuai/Belum sesuai]
+  **Catatan kendala:**
+  [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+  ## I.3 Penentuan Sumber Nilai Formulir
+
+  **Hasil pemeriksaan kode:**
+
+- `$nilaiForm` menggunakan `$dataEdit` ketika record ditemukan dan tidak terdapat old input:
+  [Sesuai/Belum sesuai]
+- `$nilaiForm` menggunakan `$oldInput` ketika old input tersedia: [Sesuai/Belum sesuai]
+- `$minatForm` menggunakan sumber nilai yang sesuai: [Sesuai/Belum sesuai]
+  **Catatan hasil pemeriksaan:**
+  [Tuliskan hasil pemeriksaan aktual terhadap penentuan sumber nilai formulir.]
+  **Status pemeriksaan:** [Sesuai/Belum sesuai]
+  **Catatan kendala:**
+  [Tuliskan kendala yang ditemukan atau "Tidak ada".]

@@ -412,7 +412,7 @@ if ($requestMethod === "POST") {
 $nilaiForm = ($editRecord !== null && !$hasOldInput) ? $editRecord : $oldInput;
 // P14: Modif mengubah data minat dari database menjadi larik.
 $minatForm = ($editRecord !== null && !$hasOldInput)
-	? array_map("trim", explode(",", $editRecord["minat"]))
+	? $editRecord["minat"]
 	: ($oldInput["minat"] ?? []);
 $modeEdit = $editId !== null;
 

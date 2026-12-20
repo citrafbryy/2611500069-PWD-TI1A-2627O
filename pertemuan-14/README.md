@@ -738,3 +738,28 @@ ditampilkan kembali.]
 **Catatan kendala:**
 
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan
+
+**Hasil pengujian primary key tidak valid:**
+
+- ID yang diuji: [Isi nilai ID]
+- Pesan kesalahan: [Ditampilkan/Tidak ditampilkan]
+- Formulir: [Diblokir/Tidak diblokir]
+
+**Hasil pengujian record tidak ditemukan:**
+
+- ID yang diuji: [Isi ID positif yang tidak memiliki record]
+- Pesan kesalahan: [Ditampilkan/Tidak ditampilkan]
+- Formulir edit: [Ditampilkan/Tidak ditampilkan]
+- Tombol Simpan Perubahan: [Ditampilkan/Tidak ditampilkan]
+
+**Catatan hasil pengujian:**
+
+[Tuliskan hasil aktual untuk kedua kondisi pengujian.]
+
+**Status pengujian:** [Berhasil/Belum berhasil]
+
+**Catatan kendala:**
+
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]

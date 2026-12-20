@@ -381,6 +381,14 @@ pesan, minat, program studi, dan pesan.
 
 **Status:** Selesai berdasarkan pemeriksaan kode
 
+## G.6 Penanganan Gagal Menyiapkan Kueri UPDATE
+
+Jika `mysqli_prepare()` mengembalikan `false`, program mencatat detail kegagalan ke log, menyimpan
+pesan `Kueri UPDATE gagal disiapkan.` ke `$_SESSION["form_errors"]`, dan mempertahankan `$oldInput`
+di session. Request kemudian mengikuti redirect yang sama dengan jalur validasi lain.
+
+**Status:** Selesai berdasarkan pemeriksaan kode
+
 **Catatan kendala:**
 
 POST dengan email, semester, tanggal, jenis pesan, minat, dan program studi yang tidak valid
@@ -502,23 +510,6 @@ secara berurutan: `$nama`, `$email`, `$semesterValid`, `$tanggal`, `$jenisPesan`
 
 ## G.5 Eksekusi Kueri UPDATE
 
-- Fungsi: `mysqli_stmt_execute()`
-- Statement: `$stmtUpdate`
-- Pesan berhasil: Disimpan ke `$_SESSION["status_validasi"]`
-- Penanganan gagal: Pesan error dan `$oldInput` disimpan ke session
-- Penutupan statement: `mysqli_stmt_close($stmtUpdate)`
-
-**Hasil pemeriksaan aktual:**
-
-Jika `$stmtUpdate` berhasil disiapkan dan parameter berhasil diikat, kueri dijalankan satu kali.
-Keberhasilan menyimpan pesan status dan menghapus error/input lama; kegagalan menyimpan pesan error
-dan nilai formulir lama. Statement ditutup setelah proses execute.
-
-**Status:** Selesai berdasarkan pemeriksaan kode. UPDATE berhasil tidak dijalankan saat verifikasi
-agar record database tidak berubah.
-
-## G.5 Eksekusi Kueri UPDATE
-
 - Fungsi eksekusi: `mysqli_stmt_execute()`
 - Statement: `$stmtUpdate`
 - Pesan keberhasilan: `$_SESSION["status_validasi"]`
@@ -528,6 +519,9 @@ agar record database tidak berubah.
 
 **Hasil pemeriksaan aktual:**
 
-[Tuliskan hasil pemeriksaan struktur eksekusi dan penanganan hasil UPDATE.]
+Jika `$stmtUpdate` berhasil disiapkan dan parameter berhasil diikat, `mysqli_stmt_execute()` dijalankan
+satu kali. Ketika berhasil, status keberhasilan disimpan dan pesan error serta input lama dihapus.
+Ketika gagal, pesan error dan `$oldInput` disimpan ke session. Statement ditutup setelah proses
+execute. UPDATE yang valid tidak dijalankan saat pemeriksaan agar data database tidak berubah.
 
-**Status:** [Selesai/Belum selesai]
+**Status:** Selesai berdasarkan pemeriksaan kode

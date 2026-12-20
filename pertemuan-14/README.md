@@ -383,8 +383,9 @@ pesan, minat, program studi, dan pesan.
 
 **Catatan kendala:**
 
-Validasi diperiksa dari implementasi sisi peladen; pengujian submit dengan seluruh variasi input
-tidak dijalankan pada pemeriksaan ini.
+POST dengan email, semester, tanggal, jenis pesan, minat, dan program studi yang tidak valid
+menampilkan pesan validasi setelah redirect, serta mempertahankan nilai nama yang dikirim. Seluruh
+kemungkinan variasi input belum diuji.
 
 ## F.4 Penyusunan Nilai Masukan
 
@@ -397,13 +398,14 @@ tidak dijalankan pada pemeriksaan ini.
 Setelah data teks diambil dan checkbox dinormalisasi, `$oldInput` diisi dari `$formValues`. Larik
 tersebut memiliki delapan kunci: `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`,
 `prodi`, dan `pesan`. Isinya disimpan ke session ketika validasi atau penyimpanan gagal untuk
-ditampilkan kembali.
+ditampilkan kembali. Pengujian POST tidak valid membuktikan input nama tetap tampil setelah redirect.
 
 **Status:** Selesai
 
 **Catatan kendala:**
 
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+Tidak ada. `$oldInput` dibentuk setelah `$minatValid` tersedia sehingga seluruh delapan nilai dapat
+disimpan.
 
 ## F.5 Penanganan Kesalahan Validasi
 
@@ -415,13 +417,15 @@ ditampilkan kembali.
 
 **Hasil pemeriksaan aktual:**
 
-[Tuliskan hasil pemeriksaan struktur percabangan dan penyimpanan data ke session.]
+Jika `$errors` berisi kesalahan, program menyimpan daftar pesan ke `$_SESSION["form_errors"]`,
+menyimpan delapan nilai formulir ke `$_SESSION["old_input"]`, dan menghapus status keberhasilan
+sebelumnya. Setelah redirect, pesan error dan input lama ditampilkan kembali. Uji POST tidak valid
+memastikan pesan validasi tampil dan nilai nama tetap terisi.
 
-**Status:** [Selesai/Belum selesai]
+**Status:** Selesai
 
 **Catatan kendala:**
-Assignment input lama dilakukan setelah `$minatValid` dibuat, sehingga seluruh delapan nilai
-termasuk checkbox sudah tersedia.
+Tidak ada kendala pada alur validasi dan pemulihan input yang diuji.
 
 ## G.1 Pemeriksaan Keberadaan Record
 
@@ -436,10 +440,30 @@ termasuk checkbox sudah tersedia.
 
 **Hasil pemeriksaan aktual:**
 
-[Tuliskan hasil pemeriksaan kode SELECT dan pengikatan primary key.]
+Kueri SELECT menggunakan prepared statement untuk mencari `id` berdasarkan `$idUpdate` dengan tipe
+parameter `i`. Hasilnya menentukan `$recordAda`. Jika record tidak ada, error dan input lama
+disimpan ke session, lalu request diarahkan kembali tanpa menjalankan UPDATE. Jika statement gagal
+disiapkan, diikat, dijalankan, atau dibaca, proses dihentikan dengan respons error.
 
-**Status:** [Selesai/Belum selesai]
+**Status:** Selesai
 
 **Catatan kendala:**
 
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+Kondisi record tidak ditemukan ditangani sebelum kueri UPDATE dijalankan.
+
+## G.2 Penyusunan Kueri UPDATE
+
+- Nama tabel: `tbl_kontak_nim`
+- Variabel kueri: `$sqlUpdate`
+- Jumlah atribut yang diperbarui: 8
+- Kondisi record: `WHERE id = ?`
+- Penggabungan pilihan minat: `implode(", ", $minatValid)`
+
+**Hasil pemeriksaan aktual:**
+
+Kueri `$sqlUpdate` mengubah delapan kolom: `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`,
+`minat`, `prodi`, dan `pesan`, dengan `WHERE id = ?`. Setelah kueri dibentuk, statement disiapkan
+melalui `mysqli_prepare($koneksi, $sqlUpdate)`. Binding UPDATE mengirim delapan nilai dan primary
+key sebagai parameter kesembilan, sesuai struktur tabel.
+
+**Status:** Selesai

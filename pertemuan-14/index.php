@@ -328,14 +328,16 @@ if ($requestMethod === "POST") {
 					SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?,
 						minat = ?, prodi = ?, pesan = ?
 					WHERE id = ?";
-				$sqlSimpan = $sqlUpdate;
+				$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
 			}
 		} else {
 			http_response_code(400);
 			die("Aksi formulir tidak valid.");
 		}
 
-		$stmt = mysqli_prepare($koneksi, $sqlSimpan);
+		$stmt = $aksiForm === "update"
+			? $stmtUpdate
+			: mysqli_prepare($koneksi, $sqlSimpan);
 		$errorDatabase = null;
 
 		if ($stmt === false) {

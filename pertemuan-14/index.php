@@ -406,8 +406,12 @@ if ($requestMethod === "POST") {
 	exit;
 }
 
-$nilaiForm = $oldInput;
-$minatForm = $nilaiForm["minat"];
+// P14: Modif penentuan sumber nilai awal formulir.
+$nilaiForm = ($editRecord !== null && !$hasOldInput) ? $editRecord : $oldInput;
+// P14: Modif mengubah data minat dari database menjadi larik.
+$minatForm = ($editRecord !== null && !$hasOldInput)
+	? array_map("trim", explode(",", $editRecord["minat"]))
+	: ($oldInput["minat"] ?? []);
 $modeEdit = $editId !== null;
 
 // P6: PHP dasar dan pemrograman sisi peladen

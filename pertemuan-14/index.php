@@ -171,8 +171,8 @@ if ($editIdInput !== null && $editIdInput !== "") {
 
 
 // P12/P14: Memproses formulir tambah dan edit.
-$errors = [];
 if ($requestMethod === "POST") {
+	$errors = [];
 	if ($aksiForm === "update" && ($editRecord === null || $editId !== $idUpdate)) {
 		$_SESSION["form_errors"] = ["Data kontak yang akan diperbarui tidak ditemukan."];
 		header("Location: index.php#contact");
@@ -273,10 +273,9 @@ if ($requestMethod === "POST") {
 	} else {
 		unset($_SESSION["form_errors"], $_SESSION["old_input"]);
 
-		// Menggabungkan pilihan minat sebelum disimpan.
-		$minat = implode(", ", $minatValid);
-
 		if ($aksiForm === "tambah") {
+			// Menggabungkan pilihan minat sebelum disimpan.
+			$minat = implode(", ", $minatValid);
 			$sqlSimpan = "INSERT INTO tbl_kontak_nim
 				(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
 				VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -316,18 +315,21 @@ if ($requestMethod === "POST") {
 			mysqli_stmt_close($stmtCek);
 
 			if (!$recordAda) {
-				$_SESSION["form_errors"] = ["Data kontak yang akan diperbarui tidak ditemukan."];
+				$_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
 				$_SESSION["old_input"] = $oldInput;
 				$_SESSION["edit_id"] = $idUpdate;
 				unset($_SESSION["status_validasi"]);
 				header("Location: index.php?id=" . $idUpdate . "#contact");
 				exit;
+			} else {
+				// Menggabungkan pilihan minat sebelum menyiapkan UPDATE.
+				$minat = implode(", ", $minatValid);
+				$sqlUpdate = "UPDATE tbl_kontak_nim
+					SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?,
+						minat = ?, prodi = ?, pesan = ?
+					WHERE id = ?";
+				$sqlSimpan = $sqlUpdate;
 			}
-
-			$sqlSimpan = "UPDATE tbl_kontak_nim
-				SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?,
-					minat = ?, prodi = ?, pesan = ?
-				WHERE id = ?";
 		} else {
 			http_response_code(400);
 			die("Aksi formulir tidak valid.");

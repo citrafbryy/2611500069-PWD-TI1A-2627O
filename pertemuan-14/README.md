@@ -590,3 +590,36 @@ ada setelah redirect.
 **Catatan kendala:**
 
 Tidak ada kendala pada redirect untuk UPDATE gagal dengan primary key valid.
+
+## H.3 Pemertahanan Konteks Edit
+
+**Hasil pemeriksaan kode:**
+
+- Kondisi kegagalan UPDATE: Sesuai; aksi UPDATE dan adanya error pada session
+- Primary key disertakan pada tujuan redirect ketika gagal: Ya
+- Tujuan redirect ketika gagal: `index.php?id={id}#contact`
+- Tujuan redirect ketika berhasil: `index.php#contact`
+
+**Catatan hasil pemeriksaan:**
+
+Pesan error validasi, record tidak ditemukan, statement gagal disiapkan, dan eksekusi UPDATE gagal
+disimpan di `$_SESSION["form_errors"]`. Kondisi `$updateGagal` memilih URL dengan `$idUpdate`;
+setelah redirect, pesan error atau status keberhasilan ditampilkan sebelum formulir Kontak.
+
+**Status:** Selesai
+
+## H.4 Penampilan Flash Message
+
+- Variabel pesan kesalahan: `$errors`
+- Variabel pesan keberhasilan: `$statusValidasi`
+- Tampilan pesan kesalahan: `form - feedback - error`
+- Tampilan pesan keberhasilan: `form - feedback - success`
+- Fungsi penanganan keluaran: `bersihkan()`
+
+**Hasil pemeriksaan aktual:**
+
+- Pesan kesalahan: Tersedia
+- Pesan keberhasilan: Tersedia
+- Posisi pesan: Sebelum formulir
+
+**Status:** Selesai

@@ -20,6 +20,8 @@ $formDefaults = [
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
+// P14
+$blokirForm = $_SESSION["blokir_form"] ?? false;
 $sessionEditId = $_SESSION["edit_id"] ?? null;
 $submittedData = $_SESSION["form_data"] ?? null;
 unset(
@@ -29,6 +31,8 @@ unset(
 	$_SESSION["edit_id"],
 	$_SESSION["form_data"]
 );
+// P14
+unset($_SESSION["blokir_form"]);
 
 // P12: Mengambil dan memvalidasi data formulir.
 $errors = is_array($errors) ? $errors : [];
@@ -592,6 +596,18 @@ mysqli_free_result($hasilRead);
 				<a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub saya</a>.
 			</p>
 
+			<?php if (count($errors) > 0): ?>
+				<ul class="form-feedback-error">
+					<?php foreach ($errors as $error): ?>
+						<li><?= bersihkan($error); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php elseif ($statusValidasi !== ""): ?>
+				<p class="form-feedback-success">
+					<?= bersihkan($statusValidasi); ?>
+				</p>
+			<?php endif; ?>
+
 			<form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
 				<?= !$modeEdit ? 'data-validation="contact"' : '' ?>
 				action="index.php" method="post" novalidate>
@@ -604,18 +620,6 @@ mysqli_free_result($hasilRead);
 
 				<?php if ($editId !== null): ?>
 					<p>Sedang mengedit data kontak ID <?= bersihkan($editId); ?>.</p>
-				<?php endif; ?>
-
-				<?php if (count($errors) > 0): ?>
-					<ul class="form-feedback-error">
-						<?php foreach ($errors as $error): ?>
-							<li><?= bersihkan($error); ?></li>
-						<?php endforeach; ?>
-					</ul>
-				<?php elseif ($statusValidasi !== ""): ?>
-					<p class="form-feedback-success">
-						<?= bersihkan($statusValidasi); ?>
-					</p>
 				<?php endif; ?>
 
 				<div class="form-group">

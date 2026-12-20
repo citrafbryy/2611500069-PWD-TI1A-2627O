@@ -20,6 +20,7 @@ $formDefaults = [
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
+$hasOldInput = isset($_SESSION["old_input"]);
 // P14
 $blokirForm = $_SESSION["blokir_form"] ?? false;
 $sessionEditId = $_SESSION["edit_id"] ?? null;
@@ -27,10 +28,10 @@ $submittedData = $_SESSION["form_data"] ?? null;
 unset(
 	$_SESSION["form_errors"],
 	$_SESSION["status_validasi"],
-	$_SESSION["old_input"],
 	$_SESSION["edit_id"],
 	$_SESSION["form_data"]
 );
+unset($_SESSION["old_input"]);
 // P14
 unset($_SESSION["blokir_form"]);
 

@@ -623,3 +623,62 @@ setelah redirect, pesan error atau status keberhasilan ditampilkan sebelum formu
 - Posisi pesan: Sebelum formulir
 
 **Status:** Selesai
+
+## H.5 Pengelolaan Flash Message dan Session
+
+**Hasil pemeriksaan aktual:**
+
+- Pengambilan `form_errors`: Sesuai
+- Pengambilan `status_validasi`: Sesuai
+- Pengambilan `old_input`: Sesuai
+- Pemeriksaan `hasOldInput`: Sesuai
+- Pengambilan `blokir_form`: Sesuai
+- Penghapusan session setelah diambil: Sesuai
+
+**Status:** Selesai
+
+**Catatan kendala:**
+
+Tidak ada kendala. Nilai session diambil terlebih dahulu, kemudian dihapus agar pesan dan input lama
+hanya tersedia untuk satu kali tampilan.
+
+## I.1 Penyimpanan Nilai Masukan ke Session
+
+**Hasil pemeriksaan kode:**
+
+- Record tidak ditemukan: Tersedia
+- Kueri UPDATE gagal disiapkan: Tersedia
+- Eksekusi UPDATE gagal: Tersedia
+
+**Catatan hasil pemeriksaan:**
+
+Ketika record tidak ditemukan, statement UPDATE gagal disiapkan, atau eksekusi UPDATE gagal,
+`$oldInput` disimpan ke `$_SESSION["old_input"]`. Setelah redirect, nilai tersebut diambil dan
+ditampilkan kembali pada formulir.
+
+**Status pemeriksaan:** Sesuai
+
+**Catatan kendala:**
+
+Tidak ada kendala pada jalur penyimpanan dan pengambilan input lama yang diperiksa.
+
+## I.2 Pengambilan Nilai Masukan dari Session
+
+**Hasil pemeriksaan kode:**
+
+- Pengambilan `$oldInput`: Sesuai
+- Deklarasi `$hasOldInput`: Sesuai
+- Penghapusan `$_SESSION["old_input"]`: Sesuai
+- Urutan penempatan kode: Sesuai
+
+**Catatan hasil pemeriksaan:**
+
+`$oldInput` dibaca dari session, lalu `$hasOldInput` memeriksa keberadaan `$_SESSION["old_input"]`.
+Setelah itu, nilai session dihapus menggunakan `unset($_SESSION["old_input"])` sebelum `$oldInput`
+dinormalisasi dan digunakan untuk mengisi formulir.
+
+**Status pemeriksaan:** Sesuai
+
+**Catatan kendala:**
+
+Tidak ada kendala pada urutan pengambilan dan penghapusan nilai masukan.
